@@ -19,6 +19,7 @@ export interface Product {
   description?: string;
   category: string;
   inStock: boolean;
+  ctaText?: string;
   createdAt: string;
 }
 
@@ -49,6 +50,7 @@ export async function listProducts(slug: string): Promise<Product[]> {
         description: item.description,
         category: item.category,
         inStock: item.inStock,
+        ctaText: item.ctaText,
         createdAt: item.createdAt,
       })) || []
     );
@@ -87,6 +89,7 @@ export async function getProduct(
       description: result.Item.description,
       category: result.Item.category,
       inStock: result.Item.inStock,
+      ctaText: result.Item.ctaText,
       createdAt: result.Item.createdAt,
     };
   } catch (error) {
@@ -124,6 +127,7 @@ export async function createProduct(
         description: newProduct.description || null,
         category: newProduct.category,
         inStock: newProduct.inStock,
+        ctaText: newProduct.ctaText || null,
         createdAt: newProduct.createdAt,
       },
     })

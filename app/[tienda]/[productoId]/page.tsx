@@ -2,21 +2,22 @@ import { getStore } from "@/lib/repos/stores";
 import { getProduct } from "@/lib/repos/products";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft, Image, Send } from "lucide-react";
 
 interface ProductPageProps {
   params: Promise<{
-    storeSlug: string;
-    productId: string;
+    tienda: string;
+    productoId: string;
   }>;
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
-  const { storeSlug, productId } = await params;
+  const { tienda, productoId } = await params;
 
   // 1. Obtener tienda y producto
   const [store, product] = await Promise.all([
-    getStore(storeSlug),
-    getProduct(storeSlug, productId),
+    getStore(tienda),
+    getProduct(tienda, productoId),
   ]);
 
   if (!store || !product) {
@@ -24,9 +25,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   // Crear enlace rápido de WhatsApp para comprar solo este producto
-  const merchantPhone = "51999999999"; // Reemplazar con el teléfono del vendedor en producción
+  const merchantPhone = store.whatsappPhone || "51999999999"; // Teléfono de la tienda o fallback
   const messageText = `*CONSULTA DE PRODUCTO - ${store.name}*\n--------------------------------\nHola, estoy interesado en este producto:\n- *${product.title}* (S/ ${product.price.toFixed(2)})\n\n¿Tienen disponibilidad?\nVerificado en ToqueLink.`;
-  const whatsappUrl = `https://wa.me/${merchantPhone}?text=${encodeURIComponent(messageText)}`;
+  const whatsappUrl = `https://wa.me/${merchantPhone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(messageText)}`;
+  const ctaText = product.ctaText || "Pedir por WhatsApp";
 
   return (
     <div
@@ -49,7 +51,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           href={`/${store.slug}`}
           className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-white mb-6 group transition-colors"
         >
-          <span className="group-hover:-translate-x-0.5 transition-transform">←</span> Volver al catálogo de {store.name}
+          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" /> Volver al catálogo de {store.name}
         </Link>
 
         {/* Ficha de producto */}
@@ -76,7 +78,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <span className="text-slate-850 text-5xl">🖼️</span>
+              <Image className="text-slate-700 w-16 h-16" />
             )}
           </div>
 
@@ -103,9 +105,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <a
                   href={whatsappUrl}
                   style={{ backgroundColor: "var(--accent)" }}
-                  className="px-5 py-2.5 rounded-xl text-xs font-bold text-white shadow-lg tracking-wide hover:brightness-110 active:scale-95 transition-all text-center block"
+                  className="px-5 py-2.5 rounded-xl text-xs font-bold text-white shadow-lg tracking-wide hover:brightness-110 active:scale-95 transition-all text-center flex items-center justify-center gap-2"
                 >
-                  Pedir por WhatsApp 🚀
+                  <Send className="w-3.5 h-3.5" /> {ctaText}
                 </a>
               ) : (
                 <span className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 uppercase">

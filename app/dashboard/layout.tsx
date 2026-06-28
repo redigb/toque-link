@@ -3,6 +3,7 @@ import { getStore } from "@/lib/repos/stores";
 import { logoutMerchant } from "@/lib/actions/auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { BarChart3, Package, Palette, CreditCard, LogOut, ExternalLink } from "lucide-react";
 
 export default async function DashboardLayout({
   children,
@@ -43,25 +44,25 @@ export default async function DashboardLayout({
               href="/dashboard"
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors"
             >
-              <span>📊</span> Resumen y Pedidos
+              <BarChart3 className="w-4 h-4 text-blue-500 shrink-0" /> Resumen y Pedidos
             </Link>
             <Link
               href="/dashboard/products"
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors"
             >
-              <span>📦</span> Mis Productos
+              <Package className="w-4 h-4 text-indigo-500 shrink-0" /> Mis Productos
             </Link>
             <Link
               href="/dashboard/design"
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors"
             >
-              <span>🎨</span> Personalizar Tema
+              <Palette className="w-4 h-4 text-violet-500 shrink-0" /> Personalizar Tema
             </Link>
             <Link
               href="/dashboard/billing"
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors"
             >
-              <span>💳</span> Suscripción / Pagos
+              <CreditCard className="w-4 h-4 text-emerald-500 shrink-0" /> Suscripción / Pagos
             </Link>
           </nav>
         </div>
@@ -76,18 +77,18 @@ export default async function DashboardLayout({
               href={`/${session.storeSlug}`}
               target="_blank"
               rel="noreferrer"
-              className="text-[10px] text-blue-400 font-bold hover:underline truncate block"
+              className="text-[10px] text-blue-400 font-bold hover:underline truncate flex items-center gap-1 mt-0.5"
             >
-              Ver catálogo público ↗
+              Ver catálogo público <ExternalLink className="w-2.5 h-2.5" />
             </a>
           </div>
           <form action={logoutMerchant}>
             <button
               type="submit"
-              className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors cursor-pointer flex items-center justify-center"
               title="Cerrar Sesión"
             >
-              🚪
+              <LogOut className="w-4 h-4" />
             </button>
           </form>
         </div>

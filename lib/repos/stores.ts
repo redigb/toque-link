@@ -19,6 +19,7 @@ export interface StoreConfig {
   theme: StoreTheme;
   visitCount: number;
   createdAt: string;
+  whatsappPhone?: string;
   subscriptionId?: string;
   subscriptionStatus?: string;
 }
@@ -65,6 +66,7 @@ export async function createStore(
     },
     visitCount: 0,
     createdAt: new Date().toISOString(),
+    whatsappPhone: "",
   };
 
   await db.send(
@@ -76,6 +78,47 @@ export async function createStore(
         ...defaultStore,
       },
       ConditionExpression: "attribute_not_exists(PK)", // Evita colisiones de slugs
+    })
+  );
+}
+
+/**
+ * Actualiza la configuración general de la tienda (incluyendo whatsappPhone, name, theme, etc.)
+ */
+export async function updateStoreConfig(
+  slug: string,
+  fields: Partial<Omit<StoreConfig, "slug" | "ownerEmail" | "visitCount" | "createdAt" | "subscriptionId" | "subscriptionStatus">>
+): Promise<void> {
+  const updateExpression: string[] = [];
+  const expressionAttributeValues: Record<string, any> = {};
+  const expressionAttributeNames: Record<string, string> = {};
+
+  for (const [key, value] of Object.entries(fields)) {
+    if (value === undefined) continue;
+    
+    if (key === "theme") {
+      updateExpression.push("#theme = :theme");
+      expressionAttributeValues[":theme"] = value;
+      expressionAttributeNames["#theme"] = "theme";
+    } else {
+      updateExpression.push(`#${key} = :${key}`);
+      expressionAttributeValues[`:${key}`] = value;
+      expressionAttributeNames[`#${key}`] = key;
+    }
+  }
+
+  if (updateExpression.length === 0) return;
+
+  await db.send(
+    new UpdateCommand({
+      TableName: TABLE_NAME,
+      Key: {
+        PK: `STORE#${slug.toLowerCase()}`,
+        SK: "CONFIG",
+      },
+      UpdateExpression: `SET ${updateExpression.join(", ")}`,
+      ExpressionAttributeNames: expressionAttributeNames,
+      ExpressionAttributeValues: expressionAttributeValues,
     })
   );
 }

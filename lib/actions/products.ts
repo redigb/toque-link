@@ -20,6 +20,7 @@ const productSchema = z.object({
   description: z.string().optional(),
   category: z.string().min(1, "La categoría es requerida"),
   inStock: z.boolean().default(true),
+  ctaText: z.string().optional(),
 });
 
 /**
