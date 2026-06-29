@@ -17,17 +17,17 @@ export default function Header() {
 
         <nav className="hidden items-center gap-8 text-sm font-semibold text-white/70 md:flex">
           <Link href="/#essence" className="transition-colors hover:text-white">Esencia</Link>
-          <Link href="/#features" className="transition-colors hover:text-white">Sistema</Link>
-          <Link href="/pricing" className="transition-colors hover:text-white">Precios</Link>
+          <Link href="/#features" className="transition-colors hover:text-white">System</Link>
+          <Link href="/pricing" className="transition-colors hover:text-white">Pricing</Link>
         </nav>
 
         <div className="flex items-center gap-4">
           <ThemeToggle />
           <Link href="/login" className="hidden text-sm font-semibold text-white/70 transition-colors hover:text-white sm:inline-flex">
-            Iniciar Sesión
+            Sign In
           </Link>
           <Link href="/login?tab=register" className="inline-flex rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.12em] text-slate-950 transition-opacity hover:opacity-90 active:scale-[0.98]">
-            Diseñar Link
+            Design Link
           </Link>
         </div>
       </div>

@@ -63,20 +63,20 @@ const fitCards = [
 
 const faqs = [
   {
-    q: "¿Puedo empezar gratis y cambiar luego?",
-    a: "Si. Puedes publicar tu primer catalogo gratis y pasar a Pro cuando necesites mas productos o una imagen mas completa.",
+    q: "Can I start for free and upgrade later?",
+    a: "Yes. You can publish your first catalog for free and upgrade to Pro when you need more products or a more complete brand image.",
   },
   {
-    q: "¿Mis clientes tienen que crear cuenta?",
-    a: "No. Tus clientes solo abren el link, ven tus productos y te envian el pedido por el canal que definas.",
+    q: "Do my customers need to create an account?",
+    a: "No. Your customers just open the link, view your products and send their order through whichever channel you define.",
   },
   {
-    q: "¿ToqueLink cobra comision por pedido?",
-    a: "No. Los pedidos se organizan para que el cliente te contacte directo. No cobramos porcentaje por venta.",
+    q: "Does ToqueLink charge a commission per order?",
+    a: "No. Orders are arranged so the customer contacts you directly. We do not take a percentage of sales.",
   },
   {
-    q: "¿Que pasa si tengo muchos productos?",
-    a: "Para catalogos grandes, el plan Pro es el indicado porque no limita la cantidad de productos ni imagenes.",
+    q: "What if I have a lot of products?",
+    a: "For large catalogs, the Pro plan is ideal because it places no limits on the number of products or images.",
   },
 ];
 

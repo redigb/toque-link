@@ -1,10 +1,10 @@
 import { getSession } from "@/lib/session";
 import { getStore } from "@/lib/repos/stores";
 import { logoutMerchant } from "@/lib/actions/auth";
-import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BarChart3, Package, Palette, Settings, LogOut, ExternalLink } from "lucide-react";
+import { LogOut, ExternalLink } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import SidebarNav, { SidebarSettingsLink } from "@/components/SidebarNav";
 
 export default async function DashboardLayout({
   children,
@@ -20,87 +20,85 @@ export default async function DashboardLayout({
   const store = await getStore(session.storeSlug);
 
   return (
-    <div className="min-h-screen bg-surface text-foreground flex flex-col md:flex-row font-sans">
+    <div className="min-h-screen bg-surface text-foreground flex flex-col md:flex-row font-sans antialiased">
       {/* SIDEBAR */}
-      <aside className="w-full md:w-72 bg-background border-b md:border-b-0 md:border-r border-border-accent flex flex-col justify-between p-5 md:p-6 shrink-0 md:sticky md:top-0 md:h-screen">
+      <aside className="w-full md:w-72 bg-background border-b md:border-b-0 md:border-r border-border-accent flex flex-col justify-between p-4 md:p-5 shrink-0 md:sticky md:top-0 md:h-screen">
         <div>
           {/* Logo / Header */}
-          <div className="flex items-center gap-3 mb-7 rounded-[1.5rem] border border-border-accent bg-surface/70 p-3">
-            <div className="w-10 h-10 rounded-full bg-primary-text flex items-center justify-center shadow-lg shadow-slate-950/10">
-              <span className="font-black text-background text-sm tracking-[-0.04em]">TL</span>
-            </div>
-            <div className="min-w-0">
-              <h1 className="font-black text-primary-text text-sm tracking-[-0.03em] leading-none truncate">
-                {store?.name || "Mi Tienda"}
-              </h1>
-              <span className="text-[10px] text-secondary-text font-black uppercase tracking-[0.14em]">
-                Plan {store?.plan || "FREE"}
-              </span>
-            </div>
-            <div className="ml-auto shrink-0">
-              <ThemeToggle />
+          <div className="group relative mb-6 overflow-hidden rounded-xl border border-border-accent bg-surface/70 p-3 shadow-sm backdrop-blur-md transition-all duration-300 hover:shadow-md">
+            <div className="absolute inset-0 bg-gradient-to-br from-accent-teal/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <div className="relative flex items-center gap-3">
+              {/* Isotipo ToqueLink SVG Animado */}
+              <div className="relative w-9 h-9 rounded-lg logo-gradient-anim flex items-center justify-center shadow-sm shadow-indigo-500/10 text-white shrink-0">
+                <span className="absolute inset-0 rounded-lg bg-white/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <svg className="w-4.5 h-4.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </div>
+            
+              <div className="min-w-0">
+                <h1 className="font-extrabold text-primary-text text-sm tracking-tight leading-none truncate">
+                  {store?.name || "Mi Tienda"}
+                </h1>
+                <span className="mt-1 inline-flex items-center gap-1 rounded-md border border-accent-teal/20 bg-accent-teal/10 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-accent-teal leading-none">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent-teal" />
+                  Plan {store?.plan || "FREE"}
+                </span>
+              </div>
+            
+              <div className="ml-auto shrink-0">
+                <ThemeToggle />
+              </div>
             </div>
           </div>
 
-          {/* Navegación */}
-          <nav className="space-y-1">
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-3 px-4 py-3 rounded-full text-sm font-black text-secondary-text hover:text-primary-text hover:bg-surface transition-colors"
-            >
-              <BarChart3 className="w-4 h-4 text-accent-teal shrink-0" /> Dashboard
-            </Link>
-            <Link
-              href="/dashboard/products"
-              className="flex items-center gap-3 px-4 py-3 rounded-full text-sm font-black text-secondary-text hover:text-primary-text hover:bg-surface transition-colors"
-            >
-              <Package className="w-4 h-4 text-accent-teal shrink-0" /> Productos
-            </Link>
-            <Link
-              href="/dashboard/design"
-              className="flex items-center gap-3 px-4 py-3 rounded-full text-sm font-black text-secondary-text hover:text-primary-text hover:bg-surface transition-colors"
-            >
-              <Palette className="w-4 h-4 text-accent-teal shrink-0" /> Diseño
-            </Link>
-            <Link
-              href="/dashboard/settings"
-              className="flex items-center gap-3 px-4 py-3 rounded-full text-sm font-black text-secondary-text hover:text-primary-text hover:bg-surface transition-colors"
-            >
-              <Settings className="w-4 h-4 text-accent-teal shrink-0" /> Configuración
-            </Link>
-          </nav>
+          {/* Navegación (Client Component para control activo) */}
+          <SidebarNav />
         </div>
 
-        {/* Footer Sidebar */}
-        <div className="mt-8 pt-6 border-t border-border-accent flex items-center justify-between gap-4">
-          <div className="overflow-hidden min-w-0">
-            <p className="text-xs font-bold text-primary-text truncate">
-              {session.email}
-            </p>
-            <a
-              href={`/${session.storeSlug}`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[10px] text-accent-teal font-black hover:underline truncate flex items-center gap-1 mt-0.5"
-            >
-              Ver catálogo público <ExternalLink className="w-2.5 h-2.5" />
-            </a>
+        {/* Acciones secundarias y perfil */}
+        <div className="mt-8 space-y-3">
+          <SidebarSettingsLink />
+
+          <div className="rounded-xl border border-border-accent bg-surface/55 p-3 shadow-sm">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-teal/10 text-xs font-black text-accent-teal ring-1 ring-accent-teal/20">
+                  {session.email.slice(0, 1).toUpperCase()}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-black text-primary-text">
+                    {session.email}
+                  </p>
+                  <a
+                    href={`/${session.storeSlug}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 flex items-center gap-1 truncate text-[10px] font-extrabold text-accent-teal transition-all duration-300 hover:opacity-80"
+                  >
+                    View public catalog <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                </div>
+              </div>
+
+              <form action={logoutMerchant}>
+                <button
+                  type="submit"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-accent bg-background text-secondary-text transition-all duration-300 hover:border-rose-500/30 hover:bg-rose-500/5 hover:text-rose-500 active:scale-95 cursor-pointer"
+                  title="Sign Out"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                </button>
+              </form>
+            </div>
           </div>
-          <form action={logoutMerchant}>
-            <button
-              type="submit"
-              className="p-2.5 rounded-full bg-background border border-border-accent text-secondary-text hover:text-rose-500 hover:bg-surface transition-colors cursor-pointer flex items-center justify-center"
-              title="Cerrar Sesión"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </form>
         </div>
       </aside>
 
       {/* CONTENIDO PRINCIPAL */}
-      <main className="flex-1 p-3 md:p-5 lg:p-6 w-full overflow-y-auto">
-        <div className="min-h-[calc(100vh-1.5rem)] rounded-[2rem] border border-border-accent bg-background p-5 shadow-sm md:p-7 lg:p-8">
+      <main className="flex-1 p-3 md:p-4 lg:p-5 w-full overflow-y-auto">
+        <div className="min-h-[calc(100vh-1.5rem)] rounded-xl border border-border-accent bg-background p-5 shadow-xs md:p-6">
           {children}
         </div>
       </main>

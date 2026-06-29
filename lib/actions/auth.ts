@@ -8,20 +8,20 @@ import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../auth-options";
 
-// Esquemas de validación con Zod
+// Validation schemas with Zod
 const registerSchema = z.object({
-  email: z.string().email("Email inválido"),
-  password: z.string().min(6, "La contraseña debe tener al menos 6 caracteres"),
-  storeName: z.string().min(3, "El nombre de la tienda debe tener al menos 3 caracteres"),
+  email: z.string().email("Invalid email"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  storeName: z.string().min(3, "Store name must be at least 3 characters"),
   slug: z
     .string()
-    .min(3, "El enlace debe tener al menos 3 caracteres")
-    .regex(/^[a-z0-9-]+$/, "El enlace solo debe contener letras minúsculas, números y guiones"),
+    .min(3, "Link must be at least 3 characters")
+    .regex(/^[a-z0-9-]+$/, "The link must only contain lowercase letters, numbers, and hyphens"),
 });
 
 const loginSchema = z.object({
-  email: z.string().email("Email inválido"),
-  password: z.string().min(1, "La contraseña es requerida"),
+  email: z.string().email("Invalid email"),
+  password: z.string().min(1, "Password is required"),
 });
 
 const googleRegisterSchema = registerSchema.omit({
@@ -61,21 +61,21 @@ export async function registerMerchant(
   const sanitizedEmail = email.toLowerCase().trim();
 
   try {
-    // 1. Validar disponibilidad del slug
+    // 1. Validate slug availability
     const existingStore = await getStore(sanitizedSlug);
     if (existingStore) {
       return {
         success: false,
-        errors: { slug: "Este enlace de tienda ya está en uso. Elige otro." },
+        errors: { slug: "This store link is already in use. Please choose another." },
       };
     }
 
-    // 2. Validar disponibilidad del email
+    // 2. Validate email availability
     const existingUser = await getUserByEmail(sanitizedEmail);
     if (existingUser) {
       return {
         success: false,
-        errors: { email: "Este correo ya está registrado en ToqueLink." },
+        errors: { email: "This email is already registered with ToqueLink." },
       };
     }
 
@@ -94,10 +94,10 @@ export async function registerMerchant(
       storeSlug: sanitizedSlug,
     });
   } catch (error: any) {
-    console.error("Error al registrar comerciante:", error);
+    console.error("Error registering merchant:", error);
     return {
       success: false,
-      message: "Ocurrió un error inesperado durante el registro. Inténtalo de nuevo.",
+      message: "An unexpected error occurred during registration. Please try again.",
     };
   }
 
@@ -118,7 +118,7 @@ export async function registerGoogleMerchant(
   if (!email) {
     return {
       success: false,
-      message: "No pudimos validar tu cuenta de Google. Intenta iniciar sesión nuevamente.",
+      message: "We could not validate your Google account. Please try signing in again.",
     };
   }
 
@@ -141,7 +141,7 @@ export async function registerGoogleMerchant(
     if (existingStore) {
       return {
         success: false,
-        errors: { slug: "Este enlace de tienda ya está en uso. Elige otro." },
+        errors: { slug: "This store link is already in use. Please choose another." },
       };
     }
 
@@ -154,10 +154,10 @@ export async function registerGoogleMerchant(
       await createSession({ email, storeSlug: sanitizedSlug });
     }
   } catch (error: any) {
-    console.error("Error al completar registro con Google:", error);
+    console.error("Error completing Google registration:", error);
     return {
       success: false,
-      message: "Ocurrió un error inesperado al crear tu tienda.",
+      message: "An unexpected error occurred while creating your store.",
     };
   }
 
@@ -192,7 +192,7 @@ export async function loginMerchant(
     if (!user) {
       return {
         success: false,
-        message: "El correo electrónico o la contraseña son incorrectos.",
+        message: "Incorrect email or password.",
       };
     }
 
@@ -201,7 +201,7 @@ export async function loginMerchant(
     if (user.passwordHash !== incomingHash) {
       return {
         success: false,
-        message: "El correo electrónico o la contraseña son incorrectos.",
+        message: "Incorrect email or password.",
       };
     }
 
@@ -211,10 +211,10 @@ export async function loginMerchant(
       storeSlug: user.storeSlug,
     });
   } catch (error: any) {
-    console.error("Error en el login:", error);
+    console.error("Error during login:", error);
     return {
       success: false,
-      message: "Ocurrió un error inesperado al iniciar sesión.",
+      message: "An unexpected error occurred while signing in.",
     };
   }
 

@@ -28,13 +28,13 @@ const defaultCatalogContent = (accentColor: string) => (
       <div className="w-10 h-10 rounded-full border border-slate-700 bg-slate-950 overflow-hidden mx-auto mb-2 flex items-center justify-center">
         <span className="text-slate-600 text-sm">🛍️</span>
       </div>
-      <h5 className="text-[10px] font-bold text-white truncate">Tu Tienda</h5>
-      <p className="text-[8px] text-slate-500 mt-0.5">¡Bienvenidos a nuestro catálogo!</p>
+      <h5 className="text-[10px] font-bold text-white truncate">Your Store</h5>
+      <p className="text-[8px] text-slate-500 mt-0.5">Welcome to our catalog!</p>
     </div>
 
     <div className="p-3 overflow-hidden flex-1 flex flex-col">
       <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
-        {["Todos", "Café", "Postres", "Bebidas"].map((cat, i) => (
+        {["All", "Coffee", "Desserts", "Drinks"].map((cat, i) => (
           <span
             key={cat}
             className={`px-2 py-0.5 rounded-full text-[7px] font-bold border whitespace-nowrap phone-cat-pill ${
@@ -51,9 +51,9 @@ const defaultCatalogContent = (accentColor: string) => (
 
       <div className="grid grid-cols-2 gap-2 flex-1 content-start phone-product-grid">
         {[
-          { name: "Café Premium", price: "S/ 28.50", emoji: "☕" },
+          { name: "Premium Coffee", price: "S/ 28.50", emoji: "☕" },
           { name: "Cheesecake", price: "S/ 15.00", emoji: "🍰" },
-          { name: "Té Matcha", price: "S/ 12.00", emoji: "🍵" },
+          { name: "Matcha Tea", price: "S/ 12.00", emoji: "🍵" },
           { name: "Brownie", price: "S/ 8.50", emoji: "🍫" },
         ].map((product, i) => (
           <div

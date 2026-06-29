@@ -80,13 +80,13 @@ export default function CatalogStack() {
   return (
     <div ref={containerRef} className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden bg-background py-16 transition-colors duration-300">
       
-      {/* Texto de Cabecera del Stack */}
+      {/* Stack Header Text */}
       <div className="absolute top-12 z-20 text-center px-6">
         <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-accent-teal mb-3 block select-none">
-          Personalización Infinita / Identidad
+          Infinite Personalization / Identity
         </span>
         <h2 className="text-3xl sm:text-5xl font-black text-primary-text tracking-[-0.04em]">
-          Cada catálogo tiene su propia esencia
+          Each catalog has its own essence
         </h2>
       </div>
 
@@ -100,13 +100,13 @@ export default function CatalogStack() {
         >
           <div>
             <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400">TECH / EQUIPAMIENTO</span>
+              <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400">TECH / GEAR</span>
               <span className="w-2.5 h-2.5 rounded-full bg-slate-400 animate-pulse"></span>
             </div>
             <div className="flex items-end justify-between gap-4 mb-5">
               <div>
                 <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tighter">CORE GEARS</h3>
-                <p className="text-slate-400 text-xs sm:text-sm mt-1">Herramientas premium para setups precisos.</p>
+                <p className="text-slate-400 text-xs sm:text-sm mt-1">Premium tools for precision setups.</p>
               </div>
               <span className="hidden sm:inline text-[10px] text-slate-500 font-bold border border-slate-700 px-2 py-1">12 ITEMS</span>
             </div>
@@ -114,23 +114,23 @@ export default function CatalogStack() {
               <div className="border border-slate-800 bg-black/30 p-3 flex flex-col gap-3">
                 <div className="h-20 bg-slate-950 border border-slate-800 flex items-center justify-center text-3xl">⌨</div>
                 <div>
-                  <p className="text-xs text-slate-500 uppercase font-bold">Accesorios</p>
-                  <h4 className="text-sm font-bold truncate">Teclado Low-Pro</h4>
+                  <p className="text-xs text-slate-500 uppercase font-bold">Accessories</p>
+                  <h4 className="text-sm font-bold truncate">Low-Pro Keyboard</h4>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-black">S/ 219</span>
-                  <button className="text-[10px] font-bold bg-white text-black px-2 py-1">Ver</button>
+                  <button className="text-[10px] font-bold bg-white text-black px-2 py-1">View</button>
                 </div>
               </div>
               <div className="border border-slate-800 bg-black/30 p-3 flex flex-col gap-3">
                 <div className="h-20 bg-slate-950 border border-slate-800 flex items-center justify-center text-3xl">◈</div>
                 <div>
                   <p className="text-xs text-slate-500 uppercase font-bold">Audio</p>
-                  <h4 className="text-sm font-bold truncate">DAC Pocket X</h4>
+                  <h4 className="text-sm font-bold truncate">Pocket DAC X</h4>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-black">S/ 149</span>
-                  <button className="text-[10px] font-bold bg-white text-black px-2 py-1">Ver</button>
+                  <button className="text-[10px] font-bold bg-white text-black px-2 py-1">View</button>
                 </div>
               </div>
             </div>
@@ -138,7 +138,7 @@ export default function CatalogStack() {
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-500">ToqueLink / Minimalist Edition</span>
             <button className="px-5 py-2.5 bg-white text-black font-semibold text-xs rounded-none border border-black hover:bg-slate-200 transition-colors">
-              Explorar Catálogo
+              Explore Catalog
             </button>
           </div>
         </div>
@@ -150,36 +150,36 @@ export default function CatalogStack() {
         >
           <div>
             <div className="flex items-center justify-between border-b border-stone-200 pb-4 mb-5">
-              <span className="text-[10px] uppercase tracking-widest text-stone-500 font-bold">BOHO / PANADERIA</span>
+              <span className="text-[10px] uppercase tracking-widest text-stone-500 font-bold">BOHO / BAKERY</span>
               <span className="w-2.5 h-2.5 rounded-full bg-orange-700 opacity-60"></span>
             </div>
             <div className="flex items-end justify-between gap-4 mb-5">
               <div>
                 <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-orange-950">Miel & Arena</h3>
-                <p className="text-stone-600 text-xs sm:text-sm mt-1">Pan dulce, café lento y productos de estación.</p>
+                <p className="text-stone-600 text-xs sm:text-sm mt-1">Sweet bread, slow coffee and seasonal products.</p>
               </div>
-              <span className="hidden sm:inline text-[10px] text-orange-950/60 border border-orange-950/10 px-2 py-1 rounded-full">Hecho hoy</span>
+              <span className="hidden sm:inline text-[10px] text-orange-950/60 border border-orange-950/10 px-2 py-1 rounded-full">Baked today</span>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-sm">
                 <div className="h-20 bg-orange-100 flex items-center justify-center text-4xl">🥐</div>
                 <div className="p-3">
-                  <p className="text-[10px] text-orange-800 font-bold uppercase">Horneados</p>
-                  <h4 className="text-base font-bold text-orange-950 truncate">Croissant Miel</h4>
+                  <p className="text-[10px] text-orange-800 font-bold uppercase">Baked Goods</p>
+                  <h4 className="text-base font-bold text-orange-950 truncate">Honey Croissant</h4>
                   <div className="mt-3 flex items-center justify-between">
                     <span className="text-sm font-black">S/ 9.50</span>
-                    <button className="text-[10px] bg-orange-950 text-stone-100 px-3 py-1 rounded-full">Elegir</button>
+                    <button className="text-[10px] bg-orange-950 text-stone-100 px-3 py-1 rounded-full">Choose</button>
                   </div>
                 </div>
               </div>
               <div className="rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-sm">
                 <div className="h-20 bg-amber-100 flex items-center justify-center text-4xl">☕</div>
                 <div className="p-3">
-                  <p className="text-[10px] text-orange-800 font-bold uppercase">Bebidas</p>
-                  <h4 className="text-base font-bold text-orange-950 truncate">Latte Canela</h4>
+                  <p className="text-[10px] text-orange-800 font-bold uppercase">Drinks</p>
+                  <h4 className="text-base font-bold text-orange-950 truncate">Cinnamon Latte</h4>
                   <div className="mt-3 flex items-center justify-between">
                     <span className="text-sm font-black">S/ 12</span>
-                    <button className="text-[10px] bg-orange-950 text-stone-100 px-3 py-1 rounded-full">Elegir</button>
+                    <button className="text-[10px] bg-orange-950 text-stone-100 px-3 py-1 rounded-full">Choose</button>
                   </div>
                 </div>
               </div>
@@ -188,7 +188,7 @@ export default function CatalogStack() {
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-sans text-stone-500">ToqueLink / Boho Edition</span>
             <button className="px-5 py-2.5 bg-orange-950 text-stone-100 font-semibold text-xs rounded-lg hover:bg-orange-900 transition-colors">
-              Ver Colección
+              View Collection
             </button>
           </div>
         </div>
@@ -206,7 +206,7 @@ export default function CatalogStack() {
             <div className="flex items-end justify-between gap-4 mb-5">
               <div>
                 <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-lime-400 uppercase">HYPER BEAST</h3>
-                <p className="text-zinc-400 text-xs sm:text-sm mt-1">Drops limitados, tallas visibles y energía urbana.</p>
+                <p className="text-zinc-400 text-xs sm:text-sm mt-1">Limited drops, visible sizing and urban energy.</p>
               </div>
               <span className="hidden sm:inline text-[10px] bg-lime-400 text-zinc-950 font-black px-2 py-1 rounded-full">DROP 02</span>
             </div>
@@ -218,7 +218,7 @@ export default function CatalogStack() {
                   <h4 className="text-sm font-black uppercase truncate">Volt Runner</h4>
                   <div className="mt-3 flex items-center justify-between">
                     <span className="text-sm font-black">S/ 329</span>
-                    <button className="text-[10px] bg-lime-400 text-zinc-950 px-3 py-1 rounded-full font-black">Ver</button>
+                    <button className="text-[10px] bg-lime-400 text-zinc-950 px-3 py-1 rounded-full font-black">View</button>
                   </div>
                 </div>
               </div>
@@ -229,7 +229,7 @@ export default function CatalogStack() {
                   <h4 className="text-sm font-black uppercase truncate">Acid Logo Cap</h4>
                   <div className="mt-3 flex items-center justify-between">
                     <span className="text-sm font-black">S/ 89</span>
-                    <button className="text-[10px] bg-lime-400 text-zinc-950 px-3 py-1 rounded-full font-black">Ver</button>
+                    <button className="text-[10px] bg-lime-400 text-zinc-950 px-3 py-1 rounded-full font-black">View</button>
                   </div>
                 </div>
               </div>
@@ -238,7 +238,7 @@ export default function CatalogStack() {
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-zinc-600">ToqueLink / Neon Edition</span>
             <button className="px-5 py-2.5 bg-lime-400 text-zinc-950 font-bold text-xs rounded-full hover:bg-lime-300 transition-colors uppercase">
-              Ver Catálogo
+              View Catalog
             </button>
           </div>
         </div>

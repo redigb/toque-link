@@ -89,20 +89,20 @@ function LoginContent() {
                 : "text-secondary-text hover:text-primary-text"
             }`}
           >
-            Crear catálogo
+            Create catalog
           </button>
         </div>
 
-        {/* Contenido dinámico */}
+        {/* Dynamic content */}
         <div className="relative z-10 flex-1 flex flex-col justify-center min-h-0">
           {activeTab === "login" ? (
             <div className="space-y-4">
               <div className="mb-4">
                 <h2 className="text-4xl font-black leading-[0.9] tracking-[-0.065em] text-primary-text sm:text-5xl">
-                  Inicia sesion
+                  Sign in
                 </h2>
                 <p className="mt-2 text-sm font-semibold leading-relaxed text-secondary-text">
-                  Entra para editar productos, fotos y pedidos de tu catalogo.
+                  Sign in to edit products, photos and orders for your catalog.
                 </p>
               </div>
 
@@ -114,13 +114,13 @@ function LoginContent() {
 
               {authParam === "google-error" && (
                 <div className="rounded-2xl border border-rose-500/25 bg-rose-500/10 p-3 text-xs font-bold leading-relaxed text-rose-500">
-                  No pudimos completar el inicio con Google. Inténtalo nuevamente.
+                  We could not complete sign-in with Google. Please try again.
                 </div>
               )}
 
               {oauthError && (
                 <div className="rounded-2xl border border-rose-500/25 bg-rose-500/10 p-3 text-xs font-bold leading-relaxed text-rose-500">
-                  Google rechazó el inicio de sesión. Revisa que el redirect URI de redirección local esté configurado.
+                  Google rejected the sign-in. Please verify that the local redirect URI is configured.
                 </div>
               )}
 
@@ -137,25 +137,25 @@ function LoginContent() {
                     <path d="M12,5.22c1.32,0 2.5,0.45 3.44,1.35l2.58,-2.58C16.46,2.57 14.42,1.75 12,1.75c-3.73,0 -6.99,4.04 -8.47,7.03L6.9,11.1C7.62,8.95 9.63,7.22 12,5.22z" fill="#EA4335" />
                   </g>
                 </svg>
-                Continuar con Google
+                Continue with Google
               </button>
 
               <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-[0.14em] text-secondary-text/50">
                 <span className="h-px flex-1 bg-border-accent" />
-                o con correo
+                or with email
                 <span className="h-px flex-1 bg-border-accent" />
               </div>
 
               <form action={formAction} className="space-y-3">
                 <div>
                   <label className="mb-1 block text-[9px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
-                    Correo del negocio
+                    Business email
                   </label>
                   <input
                     type="email"
                     name="email"
                     required
-                    placeholder="tienda@correo.com"
+                    placeholder="store@email.com"
                     autoComplete="email"
                     className="w-full rounded-full border border-border-accent bg-background px-4 py-2.5 text-xs font-bold text-primary-text outline-none transition-all placeholder:text-secondary-text/35 focus:border-accent-teal/70 focus:ring-4 focus:ring-accent-teal/10 sm:px-5 sm:text-sm"
                   />
@@ -168,7 +168,7 @@ function LoginContent() {
 
                 <div>
                   <label className="mb-1 block text-[9px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
-                    Contraseña
+                    Password
                   </label>
                   <div className="relative">
                     <input
@@ -202,10 +202,10 @@ function LoginContent() {
                   {isPending ? (
                     <span className="flex items-center justify-center gap-2">
                       <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      Ingresando...
+                      Signing in...
                     </span>
                   ) : (
-                    "Entrar a mi panel"
+                    "Sign in to my panel"
                   )}
                 </button>
               </form>

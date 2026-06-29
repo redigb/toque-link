@@ -1,6 +1,6 @@
 import { getSession } from "@/lib/session";
-import { getStore } from "@/lib/repos/stores";
-import BillingManager from "@/components/BillingManager";
+import { getStore, listStoresByOwner } from "@/lib/repos/stores";
+import SettingsTabs from "@/components/SettingsTabs";
 import { redirect } from "next/navigation";
 
 export default async function SettingsDashboardPage() {
@@ -14,25 +14,26 @@ export default async function SettingsDashboardPage() {
     redirect("/login");
   }
 
+  // Fetch all stores associated with this owner for the Multi-Store console
+  const allStores = await listStoresByOwner(session.email);
+
   return (
     <div className="space-y-8">
       <div>
         <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">
-          Configuracion
+          Configuration
         </p>
         <h2 className="mt-2 text-4xl font-black leading-[0.95] tracking-[-0.06em] text-primary-text sm:text-5xl">
-          Ajustes de tu cuenta
+          Account Settings
         </h2>
         <p className="text-secondary-text text-base font-semibold mt-2">
-          Revisa tu plan, pagos y configuraciones generales de ToqueLink.
+          Review your plan, payments, general settings and manage multiple catalogs in parallel.
         </p>
       </div>
 
-      <BillingManager
-        currentPlan={store.plan}
-        storeName={store.name}
-        storeSlug={store.slug}
-        compactHeader
+      <SettingsTabs
+        store={store}
+        allStores={allStores}
       />
     </div>
   );

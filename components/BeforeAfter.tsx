@@ -8,11 +8,11 @@ import { AlertCircle, Check, Palette, Sparkles } from "lucide-react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const genericItems = ["Producto 1", "Producto 2", "Producto 3", "Producto 4"];
+const genericItems = ["Product 1", "Product 2", "Product 3", "Product 4"];
 const essenceItems = [
-  { name: "Miel de Altura", tone: "#f97316" },
-  { name: "Café de Origen", tone: "#14b8a6" },
-  { name: "Cerámica Tierra", tone: "#8b5cf6" },
+  { name: "Highland Honey", tone: "#f97316" },
+  { name: "Single-Origin Coffee", tone: "#14b8a6" },
+  { name: "Earth Ceramics", tone: "#8b5cf6" },
 ];
 
 export default function BeforeAfter() {
@@ -53,13 +53,13 @@ export default function BeforeAfter() {
       <div className="max-w-[92rem] mx-auto px-5 sm:px-8">
         <div className="text-center mb-20">
           <div className="text-xs sm:text-sm uppercase font-black tracking-[0.25em] text-accent-teal mb-5 select-none">
-            Diseño / Diferenciación
+            Design / Differentiation
           </div>
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black text-primary-text tracking-[-0.055em] leading-[0.95]">
-            De plantilla plana<br />a vitrina con carácter
+            From a flat template<br />to a showcase with character
           </h2>
           <p className="text-secondary-text text-lg sm:text-xl max-w-3xl mx-auto mt-6 leading-relaxed">
-            Un catálogo no solo lista productos. Ordena, presenta y transmite la personalidad de tu marca.
+            A catalog doesn't just list products. It organizes, presents, and communicates your brand's personality.
           </p>
         </div>
 
@@ -70,8 +70,8 @@ export default function BeforeAfter() {
                 <AlertCircle className="w-4 h-4 text-secondary-text" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-primary-text tracking-[-0.03em]">Catálogo genérico</h3>
-                <p className="text-xs text-secondary-text uppercase tracking-wider">Correcto, pero olvidable</p>
+                <h3 className="text-lg font-black text-primary-text tracking-[-0.03em]">Generic Catalog</h3>
+                <p className="text-xs text-secondary-text uppercase tracking-wider">Correct, but forgettable</p>
               </div>
             </div>
 
@@ -90,7 +90,7 @@ export default function BeforeAfter() {
 
             <div className="mt-5 pt-4 border-t border-border-accent/40 flex items-center gap-2 text-secondary-text">
               <AlertCircle className="w-3.5 h-3.5" />
-              <span className="text-xs font-black uppercase tracking-wider">Misma grilla, mismo tono, poca memoria visual</span>
+              <span className="text-xs font-black uppercase tracking-wider">Same grid, same tone, low visual memory</span>
             </div>
           </div>
 
@@ -108,8 +108,8 @@ export default function BeforeAfter() {
                 <Sparkles className="w-4 h-4 text-accent-teal" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-primary-text tracking-[-0.03em]">Catálogo con esencia</h3>
-                <p className="text-xs text-secondary-text uppercase tracking-wider">Sistema visual por marca</p>
+                <h3 className="text-lg font-black text-primary-text tracking-[-0.03em]">Catalog with Essence</h3>
+                <p className="text-xs text-secondary-text uppercase tracking-wider">Visual system per brand</p>
               </div>
             </div>
 
@@ -125,7 +125,7 @@ export default function BeforeAfter() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-base font-black text-primary-text tracking-tight">{item.name}</p>
-                    <p className="text-xs text-secondary-text mt-1">Color, ritmo, forma y CTA adaptados a su universo.</p>
+                    <p className="text-xs text-secondary-text mt-1">Color, rhythm, shape, and CTA adapted to their style.</p>
                   </div>
                   <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.tone }} />
                 </div>
@@ -134,7 +134,7 @@ export default function BeforeAfter() {
 
             <div className="mt-5 pt-4 border-t border-accent-teal/10 flex items-center gap-2 text-accent-teal">
               <Check className="w-3.5 h-3.5" />
-              <span className="text-xs font-black uppercase tracking-wider">Cada catálogo comunica distinto desde el primer scroll</span>
+              <span className="text-xs font-black uppercase tracking-wider">Each catalog communicates differently from the very first scroll</span>
             </div>
           </div>
         </div>

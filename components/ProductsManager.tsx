@@ -1,29 +1,9 @@
 "use client";
 
 import { useState, useTransition, useRef } from "react";
+import { renderMarkdown } from "@/lib/utils/markdown";
 
-// Helper simple y seguro de renderizado de Markdown
-export function renderMarkdown(text: string): string {
-  if (!text) return "";
-  let clean = text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-  
-  // Negrita (**texto**)
-  clean = clean.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-  
-  // Cursiva (*texto*)
-  clean = clean.replace(/\*(.*?)\*/g, "<em>$1</em>");
-  
-  // Listas simples (- elemento)
-  clean = clean.replace(/^(?:-|\*)\s+(.+)$/gm, "<li>$1</li>");
-  
-  // Reemplazar saltos de línea por <br />
-  clean = clean.replace(/\n/g, "<br />");
-  
-  return clean;
-}
+export { renderMarkdown };
 import { Product } from "@/lib/repos/products";
 import {
   createProductAction,
@@ -31,7 +11,7 @@ import {
   deleteProductAction,
   getUploadUrlAction,
 } from "@/lib/actions/products";
-import { Plus, Pencil, Trash2, ShoppingBag, ArrowLeft, Image, Upload, X, AlertCircle } from "lucide-react";
+import { Plus, Pencil, Trash2, ShoppingBag, ArrowLeft, Image as ImageIcon, Upload, X, AlertCircle } from "lucide-react";
 
 interface ProductsManagerProps {
   initialProducts: Product[];
@@ -41,10 +21,8 @@ interface ProductsManagerProps {
 
 export default function ProductsManager({
   initialProducts,
-  plan,
-  storeSlug,
 }: ProductsManagerProps) {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [products] = useState<Product[]>(initialProducts);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -109,17 +87,17 @@ export default function ProductsManager({
     setIsFormOpen(true);
   };
 
-  // Selección de archivo local (no sube a S3 aún)
+  // Local file selection (not uploaded to S3 yet)
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      setErrorMessage("Por favor, selecciona un archivo de imagen válido.");
+      setErrorMessage("Please select a valid image file.");
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      setErrorMessage("La imagen no debe pesar más de 5MB.");
+      setErrorMessage("Image must be 5MB or less.");
       return;
     }
 
@@ -135,14 +113,14 @@ export default function ProductsManager({
     setForm((prev) => ({ ...prev, imageUrl: "" }));
   };
 
-  // Guardar producto con lógica secuencial: Datos -> Imagen S3 -> Actualización de Producto
+  // Save product with sequential logic: Data -> S3 Image -> Product Update
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
     setUploadStatus("");
 
     if (!form.title || !form.category || form.price <= 0) {
-      setErrorMessage("Completa los campos obligatorios.");
+      setErrorMessage("Complete the required fields.");
       return;
     }
 
@@ -152,7 +130,7 @@ export default function ProductsManager({
         let activeId = "";
 
         if (editingProduct) {
-          // Editar datos básicos (mantiene la imageUrl anterior si no se sube una nueva)
+          // Edit basic data (keep previous imageUrl if no new image is uploaded)
           result = await updateProductAction(editingProduct.id, {
             title: form.title,
             price: Number(form.price),
@@ -160,11 +138,11 @@ export default function ProductsManager({
             description: form.description,
             ctaText: form.ctaText,
             inStock: form.inStock,
-            imageUrl: selectedFile ? "" : form.imageUrl, // Si se seleccionó nueva, se limpia temporalmente hasta que se suba
+            imageUrl: selectedFile ? "" : form.imageUrl, // If new image selected, clear temporarily until uploaded
           });
           activeId = editingProduct.id;
         } else {
-          // Crear datos básicos del producto
+          // Create basic product data
           result = await createProductAction({
             title: form.title,
             price: Number(form.price),
@@ -173,7 +151,7 @@ export default function ProductsManager({
             description: form.description,
             ctaText: form.ctaText,
             inStock: form.inStock,
-            imageUrl: "", // Se subirá en el paso siguiente
+            imageUrl: "", // Will be uploaded in the next step
           });
           if (result.success && result.productId) {
             activeId = result.productId;
@@ -181,22 +159,22 @@ export default function ProductsManager({
         }
 
         if (!result.success || !activeId) {
-          setErrorMessage(result.message || "Error al procesar los datos del producto.");
+          setErrorMessage(result.message || "Error processing product data.");
           return;
         }
 
-        // SI HAY UNA NUEVA IMAGEN SELECCIONADA: Proceder a subirla ahora que el producto ya está registrado
+        // IF A NEW IMAGE IS SELECTED: Proceed to upload now that the product is already registered
         if (selectedFile) {
-          setUploadStatus("Subiendo imagen del producto a S3...");
+          setUploadStatus("Uploading image to S3...");
           
           // 1. Obtener la Presigned URL
           const res = await getUploadUrlAction(selectedFile.name, selectedFile.type);
           if (!res.success || !res.uploadUrl || !res.publicUrl) {
-            setErrorMessage(res.message || "No se pudo preparar la subida de imagen.");
+            setErrorMessage(res.message || "Could not prepare image upload.");
             return;
           }
 
-          // 2. Subir directo a S3 vía PUT
+          // 2. Upload directly to S3 via PUT
           const uploadResponse = await fetch(res.uploadUrl, {
             method: "PUT",
             headers: {
@@ -206,41 +184,41 @@ export default function ProductsManager({
           });
 
           if (!uploadResponse.ok) {
-            throw new Error("Error al depositar imagen en S3.");
+            throw new Error("Error uploading image to S3.");
           }
 
-          // 3. Asociar URL pública del S3 al producto recién creado/editado
-          setUploadStatus("Guardando dirección de imagen...");
+          // 3. Associate the public S3 URL with the newly created/edited product
+          setUploadStatus("Saving image URL...");
           const linkResult = await updateProductAction(activeId, {
             imageUrl: res.publicUrl,
           });
 
           if (!linkResult.success) {
-            setErrorMessage(linkResult.message || "Error al enlazar la imagen con tu producto.");
+            setErrorMessage(linkResult.message || "Error linking image to product.");
             return;
           }
         }
 
-        setUploadStatus("¡Listo!");
+        setUploadStatus("Done!");
         setIsFormOpen(false);
         window.location.reload();
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error(err);
-        setErrorMessage("Error durante el flujo de registro y subida de imagen.");
+        setErrorMessage("Error during registration and upload flow.");
       }
     });
   };
 
   // Eliminar producto
   const handleDelete = async (productId: string) => {
-    if (!confirm("¿Estás seguro de eliminar este producto?")) return;
+    if (!confirm("Are you sure you want to delete this product?")) return;
 
     startTransition(async () => {
       const result = await deleteProductAction(productId);
       if (result.success) {
         window.location.reload();
       } else {
-        alert(result.message || "No se pudo eliminar el producto.");
+        alert(result.message || "Could not delete product.");
       }
     });
   };
@@ -259,10 +237,10 @@ export default function ProductsManager({
           </button>
           <div>
             <p className="text-xs font-black uppercase tracking-[0.16em] text-accent-teal">
-              {editingProduct ? "Modificar" : "Crear"}
+              {editingProduct ? "Modify" : "Create"}
             </p>
             <h2 className="text-2xl font-black tracking-[-0.05em] text-primary-text">
-              {editingProduct ? "Editar detalles del producto" : "Registrar nuevo producto"}
+              {editingProduct ? "Edit product details" : "Register new product"}
             </h2>
           </div>
         </div>
@@ -273,10 +251,10 @@ export default function ProductsManager({
           {/* COLUMNA IZQUIERDA: VISTA PREVIA DEL PRODUCTO (LIVE PREVIEW) */}
           <div className="space-y-4 lg:sticky lg:top-24">
             <p className="text-xs font-black uppercase tracking-[0.14em] text-secondary-text">
-              Previsualización en catálogo
+              Preview in catalog
             </p>
             
-            <div className="max-w-sm mx-auto w-full rounded-[2rem] border border-border-accent bg-surface/50 overflow-hidden shadow-xl flex flex-col justify-between">
+            <div className="max-w-sm mx-auto w-full rounded-xl border border-border-accent bg-surface/50 overflow-hidden shadow-xl flex flex-col justify-between">
               
               {/* Imagen */}
               <div className="h-56 bg-background flex items-center justify-center relative overflow-hidden">
@@ -288,19 +266,21 @@ export default function ProductsManager({
                   />
                 ) : (
                   <div className="flex flex-col items-center gap-2 text-secondary-text/30">
-                    <Image className="w-12 h-12" />
-                    <span className="text-[10px] font-black uppercase tracking-wider">Sin imagen seleccionada</span>
+                    <ImageIcon className="w-12 h-12" />
+                    <span className="text-[10px] font-black uppercase tracking-wider">No image selected</span>
                   </div>
                 )}
                 {/* Badge Stock */}
-                <div className="absolute top-4 right-4">
+                <div className="absolute top-3 right-3">
                   {form.inStock ? (
-                    <span className="px-2.5 py-1 rounded-full text-[9px] font-black bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 uppercase">
-                      Disponible
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-slate-950/85 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
+                      In stock
                     </span>
                   ) : (
-                    <span className="px-2.5 py-1 rounded-full text-[9px] font-black bg-rose-500/10 border border-rose-500/20 text-rose-500 uppercase">
-                      Agotado
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-rose-950/90 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-rose-300" />
+                      Out of stock
                     </span>
                   )}
                 </div>
@@ -310,15 +290,15 @@ export default function ProductsManager({
               <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                 <div className="space-y-1">
                   <span className="text-[10px] text-accent-teal font-black uppercase tracking-[0.14em]">
-                    {form.category || "Categoría"}
+                    {form.category || "Category"}
                   </span>
                   <h4 className="text-xl font-black text-primary-text truncate">
-                    {form.title || "Título del producto"}
+                    {form.title || "Product title"}
                   </h4>
                   <div 
                     className="text-xs text-secondary-text font-semibold leading-relaxed line-clamp-3 prose prose-invert max-w-none"
                     dangerouslySetInnerHTML={{ 
-                      __html: renderMarkdown(form.description) || "Agrega una descripción para ayudar a tus clientes a decidir." 
+                      __html: renderMarkdown(form.description) || "Add a description to help your customers decide." 
                     }}
                   />
                 </div>
@@ -328,7 +308,7 @@ export default function ProductsManager({
                     S/ {form.price ? form.price.toFixed(2) : "0.00"}
                   </span>
                   <div className="rounded-full bg-slate-900 border border-white/10 px-4 py-2 text-[10px] font-black text-white uppercase tracking-wider">
-                    {form.ctaText || "Pedir por WhatsApp"}
+                    {form.ctaText || "Order via WhatsApp"}
                   </div>
                 </div>
               </div>
@@ -336,7 +316,7 @@ export default function ProductsManager({
           </div>
 
           {/* COLUMNA DERECHA: FORMULARIO */}
-          <div className="rounded-[2.25rem] border border-border-accent bg-surface/30 p-6 sm:p-8 backdrop-blur-md space-y-6">
+          <div className="rounded-xl border border-border-accent bg-surface/30 p-6 sm:p-8 backdrop-blur-md space-y-6">
             {errorMessage && (
               <div className="p-4 rounded-[1.25rem] bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-bold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
@@ -349,14 +329,14 @@ export default function ProductsManager({
               {/* Nombre */}
               <div>
                 <label className="block text-secondary-text text-[10px] font-black uppercase tracking-[0.14em] mb-2">
-                  Nombre del Producto *
+                  Product Name *
                 </label>
                 <input
                   type="text"
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  placeholder="Café Espresso, Hamburguesa Doble, Polera de Algodón..."
+                  placeholder="Espresso Coffee, Double Burger, Cotton Polo..."
                   className="w-full px-4 py-3 rounded-full bg-background border border-border-accent focus:border-accent-teal/80 focus:ring-4 focus:ring-accent-teal/5 text-primary-text outline-none placeholder:text-secondary-text/35 transition-all text-xs font-bold"
                 />
               </div>
@@ -365,20 +345,20 @@ export default function ProductsManager({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-secondary-text text-[10px] font-black uppercase tracking-[0.14em] mb-2">
-                    Categoría *
+                    Category *
                   </label>
                   <input
                     type="text"
                     required
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    placeholder="Bebidas, Repostería, Ropa..."
+                    placeholder="Beverages, Pastries, Clothing..."
                     className="w-full px-4 py-3 rounded-full bg-background border border-border-accent focus:border-accent-teal/80 focus:ring-4 focus:ring-accent-teal/5 text-primary-text outline-none placeholder:text-secondary-text/35 transition-all text-xs font-bold"
                   />
                 </div>
                 <div>
                   <label className="block text-secondary-text text-[10px] font-black uppercase tracking-[0.14em] mb-2">
-                    Precio de Venta (S/) *
+                    Sale Price (S/) *
                   </label>
                   <input
                     type="number"
@@ -396,10 +376,10 @@ export default function ProductsManager({
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="block text-secondary-text text-[10px] font-black uppercase tracking-[0.14em]">
-                    Descripción del Producto
+                    Product Description
                   </label>
                   
-                  {/* Botones de formato rápido */}
+                  {/* Quick format buttons */}
                   <div className="flex items-center gap-1.5 bg-background border border-border-accent rounded-lg px-2 py-1 select-none">
                     <button
                       type="button"
@@ -410,16 +390,16 @@ export default function ProductsManager({
                         const end = ta.selectionEnd;
                         const text = ta.value;
                         const selected = text.substring(start, end);
-                        const replacement = `**${selected || "texto"}**`;
+                        const replacement = `**${selected || "text"}**`;
                         const newVal = text.substring(0, start) + replacement + text.substring(end);
                         setForm({ ...form, description: newVal });
                         setTimeout(() => {
                           ta.focus();
-                          ta.setSelectionRange(start + 2, start + 2 + (selected || "texto").length);
+                          ta.setSelectionRange(start + 2, start + 2 + (selected || "text").length);
                         }, 50);
                       }}
                       className="px-1.5 py-0.5 text-[10px] font-black hover:bg-surface rounded text-primary-text transition-colors cursor-pointer"
-                      title="Negrita"
+                      title="Bold"
                     >
                       B
                     </button>
@@ -432,16 +412,16 @@ export default function ProductsManager({
                         const end = ta.selectionEnd;
                         const text = ta.value;
                         const selected = text.substring(start, end);
-                        const replacement = `*${selected || "texto"}*`;
+                        const replacement = `*${selected || "text"}*`;
                         const newVal = text.substring(0, start) + replacement + text.substring(end);
                         setForm({ ...form, description: newVal });
                         setTimeout(() => {
                           ta.focus();
-                          ta.setSelectionRange(start + 1, start + 1 + (selected || "texto").length);
+                          ta.setSelectionRange(start + 1, start + 1 + (selected || "text").length);
                         }, 50);
                       }}
                       className="px-1.5 py-0.5 text-[10px] font-serif italic hover:bg-surface rounded text-primary-text transition-colors cursor-pointer"
-                      title="Cursiva"
+                      title="Italic"
                     >
                       I
                     </button>
@@ -462,9 +442,9 @@ export default function ProductsManager({
                         }, 50);
                       }}
                       className="px-1.5 py-0.5 text-[10px] font-bold hover:bg-surface rounded text-primary-text transition-colors cursor-pointer"
-                      title="Lista de viñetas"
+                      title="Bullet list"
                     >
-                      • Lista
+                      • List
                     </button>
                   </div>
                 </div>
@@ -472,7 +452,7 @@ export default function ProductsManager({
                   ref={textareaRef}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  placeholder="Detalles sobre los ingredientes, tamaño, materiales, colores o especificaciones..."
+                  placeholder="Details about ingredients, size, materials, colors or specifications..."
                   rows={4}
                   className="w-full px-5 py-3 rounded-[1.35rem] bg-background border border-border-accent focus:border-accent-teal/80 focus:ring-4 focus:ring-accent-teal/5 text-primary-text outline-none placeholder:text-secondary-text/35 transition-all resize-none text-xs font-semibold leading-relaxed"
                 />
@@ -481,24 +461,24 @@ export default function ProductsManager({
               {/* Botón de Acción Personalizado */}
               <div>
                 <label className="block text-secondary-text text-[10px] font-black uppercase tracking-[0.14em] mb-1.5">
-                  Texto del Botón de Pedido
+                  Order Button Text
                 </label>
                 <input
                   type="text"
                   value={form.ctaText}
                   onChange={(e) => setForm({ ...form, ctaText: e.target.value })}
-                  placeholder="Ej: Pedir por WhatsApp, Comprar, ¡Me interesa!"
+                  placeholder="e.g. Order via WhatsApp, Buy Now, I'm Interested!"
                   className="w-full px-4 py-3 rounded-full bg-background border border-border-accent focus:border-accent-teal/80 focus:ring-4 focus:ring-accent-teal/5 text-primary-text outline-none placeholder:text-secondary-text/35 transition-all text-xs font-bold"
                 />
                 <p className="mt-1.5 text-[9px] font-medium text-secondary-text/50 leading-normal">
-                  Define el texto del botón principal. Si lo dejas vacío, se usará automáticamente "Pedir por WhatsApp".
+                  Define the main button text. If left empty, &quot;Order via WhatsApp&quot; will be used automatically.
                 </p>
               </div>
 
               {/* Subida de Imagen (Drag & Click Box) */}
               <div>
                 <label className="block text-secondary-text text-[10px] font-black uppercase tracking-[0.14em] mb-2.5">
-                  Imagen del producto
+                  Product Image
                 </label>
 
                 {previewUrl && (
@@ -518,7 +498,7 @@ export default function ProductsManager({
                   </div>
                 )}
                 
-                <div className="relative border-2 border-dashed border-border-accent rounded-[1.5rem] bg-background/50 hover:bg-background/80 transition-colors p-6 text-center cursor-pointer">
+                <div className="relative border-2 border-dashed border-border-accent rounded-xl bg-background/50 hover:bg-background/80 transition-colors p-6 text-center cursor-pointer">
                   <input
                     type="file"
                     accept="image/*"
@@ -527,8 +507,8 @@ export default function ProductsManager({
                   />
                   <div className="flex flex-col items-center justify-center gap-2">
                     <Upload className="w-8 h-8 text-secondary-text/60" />
-                    <span className="text-xs font-black text-primary-text">Haz clic o arrastra una imagen</span>
-                    <span className="text-[10px] font-medium text-secondary-text/50">PNG, JPG de hasta 5MB (Se guardará al confirmar)</span>
+                    <span className="text-xs font-black text-primary-text">Click or drag an image</span>
+                    <span className="text-[10px] font-medium text-secondary-text/50">PNG, JPG up to 5MB (saved on confirm)</span>
                   </div>
                 </div>
               </div>
@@ -546,7 +526,7 @@ export default function ProductsManager({
                   htmlFor="inStock"
                   className="text-secondary-text text-[10px] font-black uppercase tracking-[0.14em] cursor-pointer select-none"
                 >
-                  Este producto está disponible para venta inmediata
+                  This product is available for immediate sale
                 </label>
               </div>
 
@@ -562,14 +542,14 @@ export default function ProductsManager({
                   onClick={() => setIsFormOpen(false)}
                   className="px-5 py-3 rounded-full text-xs font-black bg-surface hover:bg-border-accent text-primary-text transition-colors cursor-pointer"
                 >
-                  Cancelar
+                  Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isPending}
                   className="px-6 py-3 rounded-full text-xs font-black bg-primary-text text-background shadow-lg shadow-slate-950/10 transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-55 cursor-pointer"
                 >
-                  {isPending ? "Procesando..." : "Guardar Producto"}
+                  {isPending ? "Processing..." : "Save Product"}
                 </button>
               </div>
             </form>
@@ -586,13 +566,13 @@ export default function ProductsManager({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">
-            Inventario
+            Inventory
           </p>
           <h2 className="mt-2 text-4xl font-black leading-[0.95] tracking-[-0.06em] text-primary-text sm:text-5xl">
-            Mis Productos
+            My Products
           </h2>
           <p className="text-secondary-text text-base font-semibold mt-2">
-            Sube, edita y ordena los productos que aparecen en tu catalogo publico.
+            Upload, edit and organize the products displayed in your public catalog.
           </p>
         </div>
 
@@ -600,21 +580,20 @@ export default function ProductsManager({
           onClick={handleOpenCreate}
           className="px-5 py-3 rounded-full font-black bg-primary-text text-background hover:opacity-90 shadow-lg shadow-slate-950/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
         >
-          <Plus className="w-4 h-4" /> Agregar Producto
+          <Plus className="w-4 h-4" /> Add Product
         </button>
       </div>
 
       {/* Grid de productos */}
       {products.length === 0 ? (
-        <div className="text-center py-20 border-2 border-dashed border-border-accent rounded-[2rem] bg-surface/30 flex flex-col items-center justify-center">
-          <ShoppingBag className="w-12 h-12 text-secondary-text/60 mb-4" />
-          <h3 className="text-xl font-black text-primary-text">Inventario vacío</h3>
-          <p className="text-secondary-text text-sm font-semibold mt-1.5 max-w-sm mx-auto">
-            Sube tu primer producto con foto para comenzar a exhibir tus ofertas en internet.
+        <div className="text-center py-20 border-2 border-dashed border-border-accent rounded-xl bg-surface/30 flex flex-col items-center justify-center">
+          <p className="text-secondary-text text-sm font-semibold mb-4">
+            Todavía no tienes productos publicados.
           </p>
           <button
+            type="button"
             onClick={handleOpenCreate}
-            className="mt-6 px-5 py-2.5 rounded-full text-xs font-black bg-primary-text text-background hover:opacity-90 transition-all cursor-pointer"
+            className="px-5 py-3 rounded-full font-black bg-primary-text text-background hover:opacity-90 transition-all active:scale-[0.98] text-sm cursor-pointer"
           >
             Agregar primer producto
           </button>
@@ -624,7 +603,7 @@ export default function ProductsManager({
           {products.map((product) => (
             <div
               key={product.id}
-              className="group rounded-[1.75rem] bg-surface/70 border border-border-accent hover:-translate-y-1 overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-slate-950/10"
+              className="group rounded-xl bg-surface/70 border border-border-accent hover:-translate-y-1 overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-slate-950/10"
             >
               {/* Imagen del Producto */}
               <div className="h-48 bg-background flex items-center justify-center relative overflow-hidden">
@@ -635,16 +614,18 @@ export default function ProductsManager({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 ) : (
-                  <Image className="text-secondary-text/30 w-10 h-10" />
+                  <ImageIcon className="text-secondary-text/30 w-10 h-10" />
                 )}
                 {/* Badge In Stock */}
                 <div className="absolute top-3 right-3">
                   {product.inStock ? (
-                    <span className="px-2.5 py-1 rounded-full text-[9px] font-black bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 uppercase">
-                      Disponible
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-slate-950/85 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
+                      En stock
                     </span>
                   ) : (
-                    <span className="px-2.5 py-1 rounded-full text-[9px] font-black bg-rose-500/10 border border-rose-500/20 text-rose-500 uppercase">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-rose-950/90 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-rose-300" />
                       Agotado
                     </span>
                   )}
@@ -661,7 +642,7 @@ export default function ProductsManager({
                     {product.title}
                   </h4>
                   <p className="text-xs text-secondary-text font-semibold mt-1 line-clamp-2">
-                    {product.description || "Sin descripción."}
+                    {product.description || "No description."}
                   </p>
                 </div>
 

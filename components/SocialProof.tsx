@@ -18,23 +18,23 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    name: "María García",
-    business: "Repostería Artesanal",
-    quote: "Mi catálogo dejó de parecer una lista de productos. Ahora se siente como mi marca: cálida, artesanal y fácil de explorar desde el celular.",
+    name: "Maria Garcia",
+    business: "Artisanal Bakery",
+    quote: "My catalog stopped looking like just a plain product list. Now it truly feels like my brand: warm, artisanal, and easy to explore from a mobile phone.",
     avatar: "🧁",
     accentColor: "#f97316",
   },
   {
     name: "Carlos Mendoza",
-    business: "Café & Fuego",
-    quote: "Necesitaba algo más flexible que una tienda completa. ToqueLink me dio una vitrina limpia que puedo conectar a reservas, contacto o campañas.",
+    business: "Coffee & Flame",
+    quote: "I needed something more flexible than a full e-commerce store. ToqueLink gave me a clean showcase that I can connect to reservations, contact, or campaigns.",
     avatar: "☕",
     accentColor: "#14b8a6",
   },
   {
-    name: "Lucía Ramírez",
-    business: "Joyería Hecho a Mano",
-    quote: "Cada colección tiene un tono distinto. Poder cambiar acentos, formas y mensaje hizo que el catálogo se sintiera vivo, no genérico.",
+    name: "Lucia Ramirez",
+    business: "Handmade Jewelry",
+    quote: "Each collection has a distinct tone. Being able to change accents, card shapes, and messages made the catalog feel alive, not generic.",
     avatar: "💎",
     accentColor: "#8b5cf6",
   },
@@ -69,10 +69,10 @@ export default function SocialProof() {
       <div className="max-w-[92rem] mx-auto px-5 sm:px-8">
         <div className="text-center mb-16">
           <div className="text-xs sm:text-sm uppercase font-black tracking-[0.25em] text-accent-teal mb-5 select-none">
-            Marcas Pequeñas / Identidad
+            Small Brands / Identity
           </div>
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black text-primary-text tracking-[-0.055em] leading-[0.95]">
-            Catálogos que se sienten propios
+            Catalogs that feel like home
           </h2>
         </div>
 

@@ -1,5 +1,5 @@
 import { db } from "../db";
-import { GetCommand, PutCommand, UpdateCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
+import { GetCommand, PutCommand, UpdateCommand, QueryCommand, ScanCommand } from "@aws-sdk/lib-dynamodb";
 import { env } from "../env";
 
 const TABLE_NAME = env.dynamoTableName;
@@ -11,6 +11,22 @@ export interface StoreTheme {
   logoUrl?: string;
   welcomeMsg?: string;
   bannerUrl?: string;
+  template?: "minimal" | "furnix";
+  // Redes Sociales
+  facebook?: string;
+  instagram?: string;
+  tiktok?: string;
+  // Opciones de visibilidad de bloques
+  showHeroBanner?: boolean;
+  showTimeline?: boolean;
+  showBentoBanners?: boolean;
+  showHeaderSearch?: boolean;
+  // Textos y otros
+  footerText?: string;
+  typography?: "sans" | "serif" | "mono";
+  // Banners promocionales personalizados
+  bannerPromo1Url?: string;
+  bannerPromo2Url?: string;
 }
 
 export interface StoreConfig {
@@ -259,5 +275,27 @@ export async function getStoreWithProducts(
   } catch (error) {
     console.error("Error en consulta estrella de tienda y productos:", error);
     return { store: null, products: [] };
+  }
+}
+
+/**
+ * Retorna la lista completa de tiendas asociadas al correo del propietario.
+ */
+export async function listStoresByOwner(ownerEmail: string): Promise<StoreConfig[]> {
+  try {
+    const result = await db.send(
+      new ScanCommand({
+        TableName: TABLE_NAME,
+        FilterExpression: "SK = :sk AND ownerEmail = :ownerEmail",
+        ExpressionAttributeValues: {
+          ":sk": "CONFIG",
+          ":ownerEmail": ownerEmail.toLowerCase(),
+        },
+      })
+    );
+    return (result.Items as StoreConfig[]) || [];
+  } catch (error) {
+    console.error("Error al listar tiendas del propietario:", error);
+    return [];
   }
 }

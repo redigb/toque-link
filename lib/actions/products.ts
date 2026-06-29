@@ -13,12 +13,12 @@ import { getPresignedUploadUrl, getPublicUrl } from "../s3";
 import { revalidatePath } from "next/cache";
 
 const productSchema = z.object({
-  title: z.string().min(3, "El nombre debe tener al menos 3 caracteres"),
-  price: z.number().min(0.01, "El precio debe ser mayor a 0"),
+  title: z.string().min(3, "Name must be at least 3 characters"),
+  price: z.number().min(0.01, "Price must be greater than 0"),
   currency: z.string().default("PEN"),
   imageUrl: z.string().optional(),
   description: z.string().optional(),
-  category: z.string().min(1, "La categoría es requerida"),
+  category: z.string().min(1, "Category is required"),
   inStock: z.boolean().default(true),
   ctaText: z.string().optional(),
 });
@@ -33,7 +33,7 @@ export async function getUploadUrlAction(
 ): Promise<{ success: boolean; uploadUrl?: string; publicUrl?: string; message?: string }> {
   const session = await getSession();
   if (!session) {
-    return { success: false, message: "No autorizado." };
+    return { success: false, message: "Unauthorized." };
   }
 
   try {
@@ -50,8 +50,8 @@ export async function getUploadUrlAction(
       publicUrl,
     };
   } catch (error) {
-    console.error("Error al generar presigned URL:", error);
-    return { success: false, message: "Error al preparar la subida de imagen." };
+    console.error("Error generating presigned URL:", error);
+    return { success: false, message: "Error preparing image upload." };
   }
 }
 
@@ -64,29 +64,29 @@ export async function createProductAction(
 ): Promise<{ success: boolean; message?: string; productId?: string }> {
   const session = await getSession();
   if (!session) {
-    return { success: false, message: "No autorizado." };
+    return { success: false, message: "Unauthorized." };
   }
 
   // Validaciones Zod
   const result = productSchema.safeParse(data);
   if (!result.success) {
-    return { success: false, message: "Datos de producto no válidos." };
+    return { success: false, message: "Invalid product data." };
   }
 
   try {
     const store = await getStore(session.storeSlug);
     if (!store) {
-      return { success: false, message: "Tienda no encontrada." };
+      return { success: false, message: "Store not found." };
     }
 
-    // Gating del plan FREE
+    // FREE plan limit gating
     if (store.plan === "FREE") {
       const currentCount = await countProducts(session.storeSlug);
       if (currentCount >= 15) {
         return {
           success: false,
           message:
-            "Has alcanzado el límite de 15 productos del Plan Gratuito. Sube al Plan Pro para agregar productos ilimitados.",
+            "You have reached the 15-product limit for the Free Plan. Upgrade to the Pro Plan to add unlimited products.",
         };
       }
     }
@@ -96,8 +96,8 @@ export async function createProductAction(
     revalidatePath(`/${session.storeSlug}`);
     return { success: true, productId: newProd.id };
   } catch (error) {
-    console.error("Error al crear producto:", error);
-    return { success: false, message: "Error al guardar el producto." };
+    console.error("Error creating product:", error);
+    return { success: false, message: "Error saving product." };
   }
 }
 
@@ -110,7 +110,7 @@ export async function updateProductAction(
 ): Promise<{ success: boolean; message?: string }> {
   const session = await getSession();
   if (!session) {
-    return { success: false, message: "No autorizado." };
+    return { success: false, message: "Unauthorized." };
   }
 
   try {
@@ -119,8 +119,8 @@ export async function updateProductAction(
     revalidatePath(`/${session.storeSlug}`);
     return { success: true };
   } catch (error) {
-    console.error("Error al actualizar producto:", error);
-    return { success: false, message: "Error al guardar los cambios." };
+    console.error("Error updating product:", error);
+    return { success: false, message: "Error saving changes." };
   }
 }
 
@@ -132,7 +132,7 @@ export async function deleteProductAction(
 ): Promise<{ success: boolean; message?: string }> {
   const session = await getSession();
   if (!session) {
-    return { success: false, message: "No autorizado." };
+    return { success: false, message: "Unauthorized." };
   }
 
   try {
@@ -141,7 +141,7 @@ export async function deleteProductAction(
     revalidatePath(`/${session.storeSlug}`);
     return { success: true };
   } catch (error) {
-    console.error("Error al eliminar producto:", error);
-    return { success: false, message: "Error al eliminar el producto." };
+    console.error("Error deleting product:", error);
+    return { success: false, message: "Error deleting the product." };
   }
 }

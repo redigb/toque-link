@@ -69,13 +69,13 @@ export default function RegisterForm({
 
         <div>
           <label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
-            Nombre visible
+            Display name
           </label>
           <input
             type="text"
             name="storeName"
             required
-            placeholder="Miel & Arena, Café Central..."
+            placeholder="Honey & Sand, Central Coffee..."
             autoComplete="organization"
             className="w-full rounded-[1.15rem] border border-border-accent bg-background px-4 py-3 text-sm font-bold text-primary-text outline-none transition-all placeholder:text-secondary-text/35 focus:border-accent-teal/70 focus:ring-4 focus:ring-accent-teal/10 sm:rounded-[1.35rem] sm:px-5 sm:py-3.5 sm:text-base"
           />
@@ -88,7 +88,7 @@ export default function RegisterForm({
 
         <div>
           <label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
-            Link para compartir
+            Shareable link
           </label>
           <div className="relative flex items-center">
             <span className="absolute left-4 select-none text-xs font-black text-secondary-text/60 sm:left-5 sm:text-sm">
@@ -100,7 +100,7 @@ export default function RegisterForm({
               required
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
-              placeholder="mi-tienda"
+              placeholder="my-store"
               autoComplete="off"
               className="w-full rounded-[1.15rem] border border-border-accent bg-background py-3 pl-[7.35rem] pr-11 text-sm font-black text-primary-text outline-none transition-all placeholder:text-secondary-text/35 focus:border-accent-teal/70 focus:ring-4 focus:ring-accent-teal/10 sm:rounded-[1.35rem] sm:py-3.5 sm:pl-[8.35rem] sm:pr-12 sm:text-base"
             />
@@ -118,17 +118,17 @@ export default function RegisterForm({
           </div>
           {slug.length > 0 && slug.length < 3 && (
             <p className="mt-1.5 text-xs font-bold text-secondary-text">
-              Usa al menos 3 caracteres para que el link sea facil de recordar.
+              Use at least 3 characters to make the link easy to remember.
             </p>
           )}
           {!isCheckingSlug && isSlugAvailable === true && (
             <p className="mt-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-300">
-              Link disponible. Tus clientes podran abrirlo directo.
+              Link available. Your customers can open it directly.
             </p>
           )}
           {!isCheckingSlug && isSlugAvailable === false && (
             <p className="mt-1.5 text-xs font-bold text-rose-500">
-              Ese link ya esta tomado. Prueba con el nombre de tu marca y una palabra extra.
+              That link is already taken. Try your brand name with an extra word.
             </p>
           )}
           {state?.errors?.slug && (
@@ -140,13 +140,13 @@ export default function RegisterForm({
           <>
             <div>
               <label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
-                Correo de acceso
+                Access email
               </label>
               <input
                 type="email"
                 name="email"
                 required
-                placeholder="tienda@correo.com"
+                placeholder="store@email.com"
                 autoComplete="email"
                 className="w-full rounded-[1.15rem] border border-border-accent bg-background px-4 py-3 text-sm font-bold text-primary-text outline-none transition-all placeholder:text-secondary-text/35 focus:border-accent-teal/70 focus:ring-4 focus:ring-accent-teal/10 sm:rounded-[1.35rem] sm:px-5 sm:py-3.5 sm:text-base"
               />
@@ -157,7 +157,7 @@ export default function RegisterForm({
 
             <div>
               <label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
-                Contraseña
+                Password
               </label>
               <div className="relative">
                 <input

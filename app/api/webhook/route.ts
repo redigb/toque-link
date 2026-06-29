@@ -1,19 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
 import { updateStoreSubscription } from "@/lib/repos/stores";
-import Stripe from "stripe";
+import type Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
-  apiVersion: "2025-01-27.accredited-buyer" as any,
-});
+async function getStripe() {
+  const key = process.env.STRIPE_SECRET_KEY || "";
+  const { default: Stripe } = await import("stripe");
+  return new Stripe(key, {
+    apiVersion: "2025-01-27.accredited-buyer" as any,
+  });
+}
 
 export async function POST(request: NextRequest) {
+  const stripeKey = process.env.STRIPE_SECRET_KEY;
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+
+  if (!stripeKey || !webhookSecret || stripeKey.startsWith("sk_test_tu")) {
+    return NextResponse.json(
+      { error: "Stripe está deshabilitado en esta instalación." },
+      { status: 503 }
+    );
+  }
+
+  const stripe = await getStripe();
   const body = await request.text();
   const signature = request.headers.get("stripe-signature") || "";
 
   let event: Stripe.Event;
 
   try {
-    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || "";
     event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
   } catch (err: any) {
     console.error(`❌ Error de validación de firma de webhook: ${err.message}`);

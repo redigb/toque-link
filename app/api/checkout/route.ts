@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/session";
-import Stripe from "stripe";
+import type Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
-  apiVersion: "2025-01-27.accredited-buyer" as any, // Forzar compatibilidad con tipos instalados
-});
+async function getStripe() {
+  const key = process.env.STRIPE_SECRET_KEY || "";
+  const { default: Stripe } = await import("stripe");
+  return new Stripe(key, {
+    apiVersion: "2025-01-27.accredited-buyer" as any,
+  });
+}
+
 
 export async function POST(request: NextRequest) {
   // 1. Validar la sesión del comerciante
@@ -18,12 +23,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Stripe no está configurado. Agrega una clave secreta válida en .env.local",
+          "Stripe está deshabilitado en esta instalación.",
       },
-      { status: 400 }
+      { status: 503 }
     );
   }
-
+   
+  const stripe = await getStripe();
+  
   try {
     // 2. Crear sesión de Stripe Checkout usando price_data para recurrencia mensual
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";

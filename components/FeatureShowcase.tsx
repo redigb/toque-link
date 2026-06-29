@@ -50,7 +50,7 @@ function GalleryShowcase() {
         <CloudUpload className="w-5 h-5 text-accent-teal shrink-0" />
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[10px] font-bold text-primary-text truncate">galeria-marca.jpg</span>
+            <span className="text-[10px] font-bold text-primary-text truncate">brand-gallery.jpg</span>
             <span className="text-[10px] font-bold text-secondary-text">{progress}%</span>
           </div>
           <div className="w-full h-1.5 rounded-full bg-border-accent/40 overflow-hidden">
@@ -63,7 +63,7 @@ function GalleryShowcase() {
         {isDone && <Check className="w-4 h-4 text-accent-teal shrink-0" />}
       </div>
       <p className="text-[10px] text-secondary-text leading-relaxed">
-        Imágenes listas para una vitrina rápida, limpia y consistente en móvil.
+        Images ready for a fast, clean, and consistent showcase on mobile.
       </p>
     </div>
   );
@@ -84,7 +84,7 @@ function PersonalizationShowcase() {
     <div className="flex flex-col gap-3">
       <div ref={cardRef} className="flex flex-col gap-2.5 p-3 rounded-xl bg-surface/40 border border-border-accent/40">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-bold text-secondary-text uppercase tracking-wider">Color de acento</span>
+          <span className="text-[10px] font-bold text-secondary-text uppercase tracking-wider">Accent color</span>
         </div>
         <div className="flex items-center gap-2">
           {accentPresets.map((color, i) => (
@@ -103,7 +103,7 @@ function PersonalizationShowcase() {
             className="px-3 py-1.5 rounded-lg text-[10px] font-bold text-white transition-colors duration-500"
             style={{ backgroundColor: accentPresets[active] }}
           >
-            Añadir al carrito
+            Add to cart
           </div>
           <div
             className="w-4 h-4 rounded-full transition-colors duration-500"
@@ -112,7 +112,7 @@ function PersonalizationShowcase() {
         </div>
       </div>
       <p className="text-[10px] text-secondary-text leading-relaxed">
-        Cambios visuales que se sienten inmediatos y mantienen coherencia de marca.
+        Visual changes that feel instant and maintain brand coherence.
       </p>
     </div>
   );
@@ -153,17 +153,17 @@ function ChannelsShowcase() {
           <ArrowRight className="w-3.5 h-3.5 text-secondary-text/40 shrink-0 order-step opacity-0 translate-y-2 transition-all duration-500" />
           <div className="order-step flex flex-col items-center gap-1 opacity-0 translate-y-2 transition-all duration-500">
             <Palette className="w-5 h-5 text-accent-teal" />
-            <span className="text-[8px] font-bold text-secondary-text uppercase">Catálogo</span>
+            <span className="text-[8px] font-bold text-secondary-text uppercase">Catalog</span>
           </div>
           <ArrowRight className="w-3.5 h-3.5 text-secondary-text/40 shrink-0 order-step opacity-0 translate-y-2 transition-all duration-500" />
           <div className="order-step flex flex-col items-center gap-1 opacity-0 translate-y-2 transition-all duration-500">
             <span className="text-lg">↗</span>
-            <span className="text-[8px] font-bold text-secondary-text uppercase">Canal</span>
+            <span className="text-[8px] font-bold text-secondary-text uppercase">Channel</span>
           </div>
         </div>
       </div>
       <p className="text-[10px] text-secondary-text leading-relaxed">
-        El catálogo organiza la experiencia. El destino puede ser contacto, checkout, formulario, reserva o red social.
+        The catalog organizes the experience. The destination can be contact, checkout, form, reservation, or social media.
       </p>
     </div>
   );
@@ -171,24 +171,24 @@ function ChannelsShowcase() {
 
 const features = [
   {
-    label: "Visual / Carga rápida",
+    label: "Visual / Fast load",
     icon: CloudUpload,
-    title: "Galería visual optimizada",
-    description: "Tus productos necesitan verse bien desde el primer segundo. Imágenes limpias, tarjetas claras y una experiencia pensada para pantalla móvil.",
+    title: "Optimized Visual Gallery",
+    description: "Your products need to look great from the very first second. Clean images, clear cards, and an experience designed for mobile screens.",
     showcase: GalleryShowcase,
   },
   {
-    label: "Estilo / Personalización",
+    label: "Style / Personalization",
     icon: Palette,
-    title: "Identidad Visual Multi-tenant",
-    description: "Personaliza colores, formas de tarjetas, logos y mensajes. El resultado se siente como una vitrina diseñada para tu marca.",
+    title: "Multi-tenant Visual Identity",
+    description: "Customize colors, card shapes, logos, and messages. The result feels like a showcase designed specifically for your brand.",
     showcase: PersonalizationShowcase,
   },
   {
-    label: "Canales / Flexibilidad",
+    label: "Channels / Flexibility",
     icon: ArrowRight,
-    title: "El siguiente paso lo eliges tú",
-    description: "El catálogo no te encierra en una herramienta. Puedes dirigir a contacto, checkout externo, formulario, reserva, red social o chat.",
+    title: "You Choose the Next Step",
+    description: "The catalog doesn't lock you in. You can direct users to contact, external checkout, form, reservation, social media, or chat.",
     showcase: ChannelsShowcase,
   },
 ];
@@ -221,13 +221,13 @@ export default function FeatureShowcase() {
       <div className="max-w-[92rem] mx-auto px-5 sm:px-8">
         <div className="text-center mb-20">
           <div className="text-xs sm:text-sm uppercase font-black tracking-[0.25em] text-accent-teal mb-5 select-none">
-            Propósito / Experiencia
+            Purpose / Experience
           </div>
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black text-primary-text tracking-[-0.055em] leading-[0.95]">
-            Diseñado para el crecimiento de tu negocio
+            Designed for your business growth
           </h2>
           <p className="text-secondary-text text-lg sm:text-xl max-w-3xl mx-auto mt-6 leading-relaxed">
-            Todo lo necesario para construir una vitrina móvil clara, rápida y con una identidad visual propia.
+            Everything you need to build a clear, fast mobile showcase with its own visual identity.
           </p>
         </div>
 

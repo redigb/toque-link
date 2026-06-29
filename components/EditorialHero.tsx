@@ -17,9 +17,9 @@ const heroImages = {
 };
 
 const productCards = [
-  { name: "Café de origen", price: "S/ 24", image: heroImages.leftTop },
-  { name: "Box brunch", price: "S/ 42", image: heroImages.rightTop },
-  { name: "Despensa local", price: "S/ 18", image: heroImages.leftBottom },
+  { name: "Single-origin coffee", price: "S/ 24", image: heroImages.leftTop },
+  { name: "Brunch box", price: "S/ 42", image: heroImages.rightTop },
+  { name: "Local pantry", price: "S/ 18", image: heroImages.leftBottom },
 ];
 
 function SideImage({ src, label }: { src: string; label: string }) {
@@ -44,19 +44,19 @@ function CatalogOverlay() {
     >
       <div className="max-w-lg rounded-[2rem] border border-white/15 bg-white/12 p-5 text-white shadow-2xl backdrop-blur-xl md:p-6">
         <p className="text-sm font-black uppercase tracking-[0.14em] text-accent-teal">
-          Catálogo vivo
+          Live Showcase
         </p>
         <h2 className="mt-3 text-3xl font-black leading-[0.95] tracking-[-0.055em] md:text-5xl">
-          De producto a vitrina memorable.
+          From a simple product list to a memorable showcase.
         </h2>
         <p className="mt-4 max-w-md text-base font-semibold leading-relaxed text-white/75">
-          Diseño, productos e intención de compra en un link que se ve bien desde el primer toque.
+          Design, products and checkout intent all wrapped in a link that looks gorgeous from the first touch.
         </p>
       </div>
       <div className="hidden rounded-[1.75rem] border border-white/15 bg-[#faf9f6] p-3 shadow-2xl md:block">
         <div className="mb-3 rounded-[1.35rem] bg-slate-950 p-4 text-white">
-          <p className="text-xs font-black uppercase tracking-[0.12em] text-white/50">miel-arena</p>
-          <p className="mt-1 text-xl font-black tracking-[-0.04em]">Productos destacados</p>
+          <p className="text-xs font-black uppercase tracking-[0.12em] text-white/50">honey-sand</p>
+          <p className="mt-1 text-xl font-black tracking-[-0.04em]">Featured Products</p>
         </div>
         <div className="grid gap-2.5">
           {productCards.map((product) => (
@@ -69,7 +69,7 @@ function CatalogOverlay() {
               />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-black text-slate-950">{product.name}</p>
-                <p className="text-xs font-bold text-slate-500">Listo para pedir</p>
+                <p className="text-xs font-bold text-slate-500">Ready to order</p>
               </div>
               <p className="text-sm font-black text-slate-950">{product.price}</p>
             </div>
@@ -187,8 +187,8 @@ export default function EditorialHero() {
               className="absolute bottom-20 left-6 top-6 hidden w-[22%] flex-col gap-6 will-change-transform md:flex"
               style={{ opacity: 0 }}
             >
-              <SideImage src={heroImages.leftTop} label="Café de especialidad" />
-              <SideImage src={heroImages.leftBottom} label="Productos de tienda local" />
+              <SideImage src={heroImages.leftTop} label="Specialty Coffee" />
+              <SideImage src={heroImages.leftBottom} label="Local store products" />
             </div>
 
             {/* CENTER — fills the full viewport, GSAP shrinks it inward */}
@@ -199,7 +199,7 @@ export default function EditorialHero() {
             >
               <div
                 role="img"
-                aria-label="Comercio preparando su catálogo digital"
+                aria-label="Merchant setting up their digital catalog"
                 className="absolute inset-0 bg-cover bg-center"
                 style={{ backgroundImage: `url(${heroImages.main})` }}
               />
@@ -210,10 +210,10 @@ export default function EditorialHero() {
                 className="absolute left-5 top-20 z-20 max-w-[260px] text-white sm:max-w-sm md:left-8 md:top-28"
               >
                 <p className="text-[10px] font-black uppercase tracking-[0.16em] text-white/70 sm:text-sm">
-                  Diseño para vender mejor
+                  Design built to sell
                 </p>
                 <p className="mt-2 text-xl font-black leading-[1.05] tracking-[-0.04em] sm:mt-4 sm:text-2xl md:text-4xl">
-                  Un catálogo que se siente como una marca, no como una plantilla.
+                  A catalog that feels like a brand, not a generic template.
                 </p>
               </div>
 
@@ -240,8 +240,8 @@ export default function EditorialHero() {
               className="absolute bottom-20 right-6 top-6 hidden w-[22%] flex-col gap-6 will-change-transform md:flex"
               style={{ opacity: 0 }}
             >
-              <SideImage src={heroImages.rightTop} label="Comida preparada para vitrina digital" />
-              <SideImage src={heroImages.rightBottom} label="Tienda con productos listos para publicar" />
+              <SideImage src={heroImages.rightTop} label="Food ready for digital showcase" />
+              <SideImage src={heroImages.rightBottom} label="Store with products ready to publish" />
             </div>
 
           </div>
@@ -250,20 +250,20 @@ export default function EditorialHero() {
 
       <div className="relative z-10 bg-background px-5 pb-24 pt-20 text-center sm:px-8 md:pb-32 lg:pb-40">
         <p className="mx-auto max-w-4xl text-3xl font-black leading-tight tracking-[-0.045em] text-primary-text sm:text-5xl lg:text-6xl">
-          Catálogos visuales para marcas pequeñas que necesitan verse grandes desde el primer link.
+          Visual showcases for small brands that need to look big from the very first link.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             href="/login?tab=register"
             className="rounded-full bg-primary-text px-7 py-4 text-sm font-black text-background hover:opacity-90"
           >
-            Crear catálogo
+            Create catalog
           </Link>
           <Link
             href="/demo"
             className="rounded-full border border-border-accent bg-surface px-7 py-4 text-sm font-black text-primary-text hover:bg-border-accent/60"
           >
-            Ver demo
+            View demo
           </Link>
         </div>
       </div>

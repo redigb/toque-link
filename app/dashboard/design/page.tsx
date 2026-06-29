@@ -19,6 +19,7 @@ export default async function DesignDashboardPage() {
       initialTheme={store.theme}
       storeName={store.name}
       storeSlug={store.slug}
+      plan={store.plan}
     />
   );
 }

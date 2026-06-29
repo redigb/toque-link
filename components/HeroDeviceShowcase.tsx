@@ -3,17 +3,17 @@ const productImageUrl =
 
 const products = [
   {
-    name: "Pan de masa madre",
+    name: "Sourdough bread",
     price: "S/ 18",
     image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=360&q=80",
   },
   {
-    name: "Café de origen",
+    name: "Single-origin coffee",
     price: "S/ 24",
     image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=360&q=80",
   },
   {
-    name: "Box brunch",
+    name: "Brunch box",
     price: "S/ 42",
     image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=360&q=80",
   },
@@ -35,7 +35,7 @@ function ProductRows() {
           />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-extrabold text-slate-950">{product.name}</p>
-            <p className="text-[13px] font-semibold text-slate-500">Listo para compartir</p>
+            <p className="text-[13px] font-semibold text-slate-500">Ready to share</p>
           </div>
           <span className="text-[15px] font-black text-slate-950">{product.price}</span>
         </div>
@@ -57,14 +57,14 @@ export default function HeroDeviceShowcase() {
               <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
               <span className="ml-3 rounded-full bg-slate-100 px-4 py-1 text-xs font-bold text-slate-500">
-                toquelink.app/miel-arena
+                toquelink.app/honey-sand
               </span>
             </div>
 
             <div className="grid min-h-[410px] grid-cols-1 gap-6 p-5 sm:grid-cols-[1.08fr_0.92fr] sm:p-7">
               <div
                 role="img"
-                aria-label="Productos artesanales para catálogo digital"
+                aria-label="Artisanal products for digital catalog"
                 className="relative min-h-[250px] overflow-hidden rounded-[1.4rem] bg-cover bg-center bg-slate-950"
                 style={{ backgroundImage: `url(${productImageUrl})` }}
               >
@@ -72,13 +72,13 @@ export default function HeroDeviceShowcase() {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5">
                   <p className="text-sm font-black uppercase tracking-[0.14em] text-accent-teal">
-                    Catálogo destacado
+                    Featured Showcase
                   </p>
                   <h3 className="mt-2 text-4xl font-black leading-none tracking-[-0.05em] text-white">
-                    Miel & Arena
+                    Honey & Sand
                   </h3>
                   <p className="mt-3 max-w-xs text-base font-medium leading-relaxed text-white/80">
-                    Una vitrina cálida para panadería, café y productos de autor.
+                    A warm visual showcase for bakeries, coffee shops, and artisanal brands.
                   </p>
                 </div>
               </div>
@@ -86,20 +86,20 @@ export default function HeroDeviceShowcase() {
               <div className="flex flex-col justify-between gap-5">
                 <div>
                   <p className="text-sm font-black uppercase tracking-[0.14em] text-teal-700">
-                    Panel visual
+                    Visual panel
                   </p>
                   <h4 className="mt-2 text-3xl font-black leading-[1] tracking-[-0.04em] text-slate-950 lg:text-4xl">
-                    Producto claro, marca presente.
+                    Clear products, present brand.
                   </h4>
                 </div>
                 <ProductRows />
                 <div className="flex items-center justify-between rounded-2xl bg-slate-950 p-4 text-white">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/45">Pedidos</p>
-                    <p className="text-xl font-black">24 esta semana</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/45">Orders</p>
+                    <p className="text-xl font-black">24 this week</p>
                   </div>
                   <span className="rounded-full bg-accent-teal px-4 py-2 text-sm font-black text-white">
-                    Compartir link
+                    Share link
                   </span>
                 </div>
               </div>
@@ -114,14 +114,14 @@ export default function HeroDeviceShowcase() {
           <div className="overflow-hidden rounded-[1.55rem] bg-[#f8f5ef]">
             <div
               role="img"
-              aria-label="Portada móvil del catálogo"
+              aria-label="Mobile cover of the catalog"
               className="relative h-24 bg-cover bg-center"
               style={{ backgroundImage: `url(${productImageUrl})` }}
             >
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3">
-                <p className="text-xs font-black text-white">Miel & Arena</p>
-                <p className="text-[10px] font-semibold text-white/70">Catálogo móvil</p>
+                <p className="text-xs font-black text-white">Honey & Sand</p>
+                <p className="text-[10px] font-semibold text-white/70">Mobile catalog</p>
               </div>
             </div>
             <div className="grid gap-2 p-3">
@@ -141,7 +141,7 @@ export default function HeroDeviceShowcase() {
                 </div>
               ))}
               <div className="rounded-xl bg-slate-950 px-3 py-2 text-center text-[10px] font-black text-white">
-                Enviar pedido
+                Send order
               </div>
             </div>
           </div>

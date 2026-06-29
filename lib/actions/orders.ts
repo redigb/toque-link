@@ -13,7 +13,7 @@ export async function updateStatusAction(
 ): Promise<{ success: boolean; message?: string }> {
   const session = await getSession();
   if (!session) {
-    return { success: false, message: "No autorizado." };
+    return { success: false, message: "Unauthorized." };
   }
 
   try {
@@ -21,8 +21,8 @@ export async function updateStatusAction(
     revalidatePath("/dashboard");
     return { success: true };
   } catch (error) {
-    console.error("Error al actualizar estado del pedido:", error);
-    return { success: false, message: "Error al actualizar el pedido." };
+    console.error("Error updating order status:", error);
+    return { success: false, message: "Error updating the order." };
   }
 }
 
@@ -47,29 +47,29 @@ export async function createOrderAction(
       buyerPhone,
     });
 
-    // 2. Construir el mensaje de WhatsApp estructurado
-    const formattedTotal = total.toLocaleString("es-PE", {
+    // 2. Build structured WhatsApp message
+    const formattedTotal = total.toLocaleString("en-US", {
       minimumFractionDigits: 2,
     });
 
-    let messageText = `*NUEVO PEDIDO - ${storeName}*\n`;
+    let messageText = `*NEW ORDER - ${storeName}*\n`;
     messageText += `--------------------------------\n`;
-    messageText += `*Cliente:* ${buyerName}\n`;
-    messageText += `*Teléfono:* ${buyerPhone}\n`;
-    messageText += `*Orden ID:* #${savedOrder.id.substring(0, 8)}\n`;
+    messageText += `*Customer:* ${buyerName}\n`;
+    messageText += `*Phone:* ${buyerPhone}\n`;
+    messageText += `*Order ID:* #${savedOrder.id.substring(0, 8)}\n`;
     messageText += `--------------------------------\n`;
-    messageText += `*Productos:*\n`;
+    messageText += `*Products:*\n`;
     
     items.forEach((item) => {
-      const itemTotal = (item.price * item.quantity).toLocaleString("es-PE", {
+      const itemTotal = (item.price * item.quantity).toLocaleString("en-US", {
         minimumFractionDigits: 2,
       });
       messageText += `- ${item.quantity}x ${item.title} (${item.price.toFixed(2)}) = S/ ${itemTotal}\n`;
     });
 
     messageText += `--------------------------------\n`;
-    messageText += `*Total a pagar: S/ ${formattedTotal}*\n\n`;
-    messageText += `Verificado desde ToqueLink.`;
+    messageText += `*Total Amount: S/ ${formattedTotal}*\n\n`;
+    messageText += `Verified on ToqueLink.`;
 
     const encodedMessage = encodeURIComponent(messageText);
     
@@ -83,10 +83,10 @@ export async function createOrderAction(
       whatsappUrl,
     };
   } catch (error) {
-    console.error("Error al registrar pedido:", error);
+    console.error("Error registering order:", error);
     return {
       success: false,
-      message: "No se pudo registrar tu pedido. Inténtalo de nuevo.",
+      message: "Could not register your order. Please try again.",
     };
   }
 }
