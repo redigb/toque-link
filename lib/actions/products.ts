@@ -61,7 +61,7 @@ export async function getUploadUrlAction(
  */
 export async function createProductAction(
   data: z.infer<typeof productSchema>
-): Promise<{ success: boolean; message?: string }> {
+): Promise<{ success: boolean; message?: string; productId?: string }> {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "No autorizado." };
@@ -91,10 +91,10 @@ export async function createProductAction(
       }
     }
 
-    await createProduct(session.storeSlug, result.data);
+    const newProd = await createProduct(session.storeSlug, result.data);
     revalidatePath("/dashboard/products");
     revalidatePath(`/${session.storeSlug}`);
-    return { success: true };
+    return { success: true, productId: newProd.id };
   } catch (error) {
     console.error("Error al crear producto:", error);
     return { success: false, message: "Error al guardar el producto." };

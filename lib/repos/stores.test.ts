@@ -1,5 +1,6 @@
 import { vi, describe, it, expect, beforeEach } from "vitest";
 import { db } from "@/lib/db";
+import { env } from "@/lib/env";
 import { getStore, createStore, incrementVisitCount } from "./stores";
 import { GetCommand, PutCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 
@@ -62,7 +63,7 @@ describe("Stores Repository", () => {
       const calls = vi.mocked(db.send).mock.calls;
       const command = calls[0][0] as PutCommand;
 
-      expect(command.input.TableName).toBe("TapLink");
+      expect(command.input.TableName).toBe(env.dynamoTableName);
       expect(command.input.Item).toEqual(
         expect.objectContaining({
           PK: "STORE#new-shop",

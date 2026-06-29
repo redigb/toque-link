@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useActionState } from "react";
-import { registerMerchant, checkSlugAvailability } from "@/lib/actions/auth";
+import { registerMerchant, registerGoogleMerchant, checkSlugAvailability } from "@/lib/actions/auth";
+import { Eye, EyeOff } from "lucide-react";
 
 const initialState = {
   success: false,
@@ -9,16 +10,23 @@ const initialState = {
   errors: {} as Record<string, string>,
 };
 
-export default function RegisterForm({ noWrapper = false }: { noWrapper?: boolean }) {
+export default function RegisterForm({
+  noWrapper = false,
+  googleEmail,
+}: {
+  noWrapper?: boolean;
+  googleEmail?: string;
+}) {
   const [slug, setSlug] = useState("");
   const [isSlugAvailable, setIsSlugAvailable] = useState<boolean | null>(null);
   const [isCheckingSlug, setIsCheckingSlug] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const action = googleEmail ? registerGoogleMerchant : registerMerchant;
   const [state, formAction, isPending] = useActionState(
-    registerMerchant as any,
+    action as any,
     initialState
   );
 
-  // Validación interactiva del slug con debounce
   useEffect(() => {
     const cleanedSlug = slug
       .toLowerCase()
@@ -45,40 +53,45 @@ export default function RegisterForm({ noWrapper = false }: { noWrapper?: boolea
   }, [slug]);
 
   const formContent = (
-    <div className="space-y-4">
+    <div className="space-y-3.5 sm:space-y-4">
       {state?.message && (
-        <div className="mb-4 p-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 text-sm text-center font-medium">
+        <div className="rounded-[1.15rem] border border-rose-500/25 bg-rose-500/10 p-3 text-xs font-bold leading-relaxed text-rose-500 sm:rounded-[1.25rem] sm:text-sm">
           {state.message}
         </div>
       )}
 
-      <form action={formAction} className="space-y-4">
-        {/* Nombre de la tienda */}
+      <form action={formAction} className="space-y-3.5 sm:space-y-4">
+        {googleEmail && (
+          <div className="rounded-[1.15rem] border border-emerald-500/25 bg-emerald-500/10 p-3 text-xs font-bold leading-relaxed text-emerald-600 dark:text-emerald-300 sm:rounded-[1.35rem] sm:text-sm">
+            Ya conectamos Google con {googleEmail}. Ahora solo elige el nombre publico de tu catalogo.
+          </div>
+        )}
+
         <div>
-          <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
-            Nombre de la Tienda
+          <label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
+            Nombre visible
           </label>
           <input
             type="text"
             name="storeName"
             required
-            placeholder="Mi Boutique, Café Central..."
-            className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 focus:border-blue-500/80 focus:ring-2 focus:ring-blue-500/10 text-white placeholder-slate-605 transition-all outline-none text-xs"
+            placeholder="Miel & Arena, Café Central..."
+            autoComplete="organization"
+            className="w-full rounded-[1.15rem] border border-border-accent bg-background px-4 py-3 text-sm font-bold text-primary-text outline-none transition-all placeholder:text-secondary-text/35 focus:border-accent-teal/70 focus:ring-4 focus:ring-accent-teal/10 sm:rounded-[1.35rem] sm:px-5 sm:py-3.5 sm:text-base"
           />
           {state?.errors?.storeName && (
-            <p className="mt-1.5 text-xs text-rose-400 font-medium">
+            <p className="mt-1.5 text-xs font-bold text-rose-500">
               {state.errors.storeName}
             </p>
           )}
         </div>
 
-        {/* Slug / Enlace */}
         <div>
-          <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
-            Enlace de tu Catálogo
+          <label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
+            Link para compartir
           </label>
           <div className="relative flex items-center">
-            <span className="absolute left-4 text-slate-500 select-none text-xs font-medium">
+            <span className="absolute left-4 select-none text-xs font-black text-secondary-text/60 sm:left-5 sm:text-sm">
               toquelink.app/
             </span>
             <input
@@ -88,82 +101,94 @@ export default function RegisterForm({ noWrapper = false }: { noWrapper?: boolea
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
               placeholder="mi-tienda"
-              className="w-full pl-28 pr-10 py-3 rounded-xl bg-slate-950/80 border border-slate-800 focus:border-blue-500/80 focus:ring-2 focus:ring-blue-500/10 text-white placeholder-slate-605 transition-all outline-none text-xs font-medium"
+              autoComplete="off"
+              className="w-full rounded-[1.15rem] border border-border-accent bg-background py-3 pl-[7.35rem] pr-11 text-sm font-black text-primary-text outline-none transition-all placeholder:text-secondary-text/35 focus:border-accent-teal/70 focus:ring-4 focus:ring-accent-teal/10 sm:rounded-[1.35rem] sm:py-3.5 sm:pl-[8.35rem] sm:pr-12 sm:text-base"
             />
-            {/* Indicador de estado del slug */}
             <div className="absolute right-3">
               {isCheckingSlug && (
-                <div className="w-4 h-4 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-accent-teal/30 border-t-accent-teal" />
               )}
               {!isCheckingSlug && isSlugAvailable === true && (
-                <span className="text-emerald-500 text-sm">✓</span>
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-emerald-500 text-xs font-black text-white sm:h-7 sm:w-7 sm:text-sm">✓</span>
               )}
               {!isCheckingSlug && isSlugAvailable === false && (
-                <span className="text-rose-500 text-sm">✗</span>
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-rose-500 text-xs font-black text-white sm:h-7 sm:w-7 sm:text-sm">!</span>
               )}
             </div>
           </div>
           {slug.length > 0 && slug.length < 3 && (
-            <p className="mt-1.5 text-xs text-slate-550">
-              Debe tener al menos 3 caracteres
+            <p className="mt-1.5 text-xs font-bold text-secondary-text">
+              Usa al menos 3 caracteres para que el link sea facil de recordar.
             </p>
           )}
           {!isCheckingSlug && isSlugAvailable === true && (
-            <p className="mt-1.5 text-xs text-emerald-400 font-medium">
-              ¡Enlace disponible!
+            <p className="mt-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-300">
+              Link disponible. Tus clientes podran abrirlo directo.
             </p>
           )}
           {!isCheckingSlug && isSlugAvailable === false && (
-            <p className="mt-1.5 text-xs text-rose-400 font-medium">
-              Este enlace ya está en uso o no es válido
+            <p className="mt-1.5 text-xs font-bold text-rose-500">
+              Ese link ya esta tomado. Prueba con el nombre de tu marca y una palabra extra.
             </p>
           )}
           {state?.errors?.slug && (
-            <p className="mt-1.5 text-xs text-rose-400 font-medium">{state.errors.slug}</p>
+            <p className="mt-1.5 text-xs font-bold text-rose-500">{state.errors.slug}</p>
           )}
         </div>
 
-        {/* Email */}
-        <div>
-          <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
-            Correo Electrónico
-          </label>
-          <input
-            type="email"
-            name="email"
-            required
-            placeholder="tienda@correo.com"
-            className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 focus:border-blue-500/80 focus:ring-2 focus:ring-blue-500/10 text-white placeholder-slate-605 transition-all outline-none text-xs"
-          />
-          {state?.errors?.email && (
-            <p className="mt-1.5 text-xs text-rose-400 font-medium">{state.errors.email}</p>
-          )}
-        </div>
+        {!googleEmail && (
+          <>
+            <div>
+              <label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
+                Correo de acceso
+              </label>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="tienda@correo.com"
+                autoComplete="email"
+                className="w-full rounded-[1.15rem] border border-border-accent bg-background px-4 py-3 text-sm font-bold text-primary-text outline-none transition-all placeholder:text-secondary-text/35 focus:border-accent-teal/70 focus:ring-4 focus:ring-accent-teal/10 sm:rounded-[1.35rem] sm:px-5 sm:py-3.5 sm:text-base"
+              />
+              {state?.errors?.email && (
+                <p className="mt-1.5 text-xs font-bold text-rose-500">{state.errors.email}</p>
+              )}
+            </div>
 
-        {/* Contraseña */}
-        <div>
-          <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
-            Contraseña
-          </label>
-          <input
-            type="password"
-            name="password"
-            required
-            placeholder="••••••••"
-            className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 focus:border-blue-500/80 focus:ring-2 focus:ring-blue-500/10 text-white placeholder-slate-605 transition-all outline-none text-xs"
-          />
-          {state?.errors?.password && (
-            <p className="mt-1.5 text-xs text-rose-400 font-medium">
-              {state.errors.password}
-            </p>
-          )}
-        </div>
+            <div>
+              <label className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-secondary-text sm:text-xs">
+                Contraseña
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  required
+                  placeholder="••••••••"
+                  autoComplete="new-password"
+                  className="w-full rounded-[1.15rem] border border-border-accent bg-background pl-4 pr-11 py-3 text-sm font-bold text-primary-text outline-none transition-all placeholder:text-secondary-text/35 focus:border-accent-teal/70 focus:ring-4 focus:ring-accent-teal/10 sm:rounded-[1.35rem] sm:pl-5 sm:pr-12 sm:py-3.5 sm:text-base"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-secondary-text/50 hover:text-primary-text transition-colors cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4 sm:w-5 sm:h-5" /> : <Eye className="w-4 h-4 sm:w-5 sm:h-5" />}
+                </button>
+              </div>
+              {state?.errors?.password && (
+                <p className="mt-1.5 text-xs font-bold text-rose-500">
+                  {state.errors.password}
+                </p>
+              )}
+            </div>
+          </>
+        )}
 
-        {/* Botón de envío */}
         <button
           type="submit"
           disabled={isPending || isSlugAvailable === false}
-          className="w-full py-3.5 px-4 mt-2 rounded-xl font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 focus:from-blue-600 focus:to-indigo-600 text-white shadow-lg shadow-blue-500/10 hover:shadow-blue-500/20 active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none disabled:transform-none select-none text-center text-xs cursor-pointer"
+          className="mt-2 w-full rounded-full bg-primary-text px-5 py-3.5 text-sm font-black text-background shadow-xl shadow-slate-950/10 transition-all hover:opacity-90 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 disabled:transform-none cursor-pointer sm:py-4"
         >
           {isPending ? (
             <span className="flex items-center justify-center gap-2">
@@ -171,9 +196,12 @@ export default function RegisterForm({ noWrapper = false }: { noWrapper?: boolea
               Creando tu tienda...
             </span>
           ) : (
-            "Registrarse Gratis"
+            googleEmail ? "Crear catalogo y entrar" : "Crear mi catalogo gratis"
           )}
         </button>
+        <p className="text-center text-[11px] font-bold leading-relaxed text-secondary-text sm:text-xs">
+          Puedes cambiar fotos, colores y productos despues desde tu panel.
+        </p>
       </form>
     </div>
   );
@@ -183,19 +211,18 @@ export default function RegisterForm({ noWrapper = false }: { noWrapper?: boolea
   }
 
   return (
-    <div className="w-full max-w-md p-8 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl shadow-2xl relative overflow-hidden">
-      {/* Luz ambiental sutil en el fondo */}
-      <div className="absolute -top-32 -left-32 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -right-32 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-border-accent bg-surface/70 p-8 shadow-2xl backdrop-blur-xl">
+      <div className="absolute -top-32 -left-32 h-64 w-64 rounded-full bg-accent-teal/10 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 -right-32 h-64 w-64 rounded-full bg-primary-text/[0.05] blur-3xl pointer-events-none" />
 
-      <h3 className="text-2xl font-bold text-white mb-2 text-center tracking-tight">
-        Comienza a vender ahora
+      <h3 className="relative text-center text-3xl font-black leading-[0.95] tracking-[-0.06em] text-primary-text">
+        Crea tu catalogo
       </h3>
-      <p className="text-slate-400 text-sm mb-6 text-center">
-        Crea tu cuenta gratis en menos de un minuto.
+      <p className="relative mb-6 mt-3 text-center text-sm font-semibold leading-relaxed text-secondary-text">
+        Publica un link claro para mostrar productos y recibir pedidos.
       </p>
 
-      {formContent}
+      <div className="relative">{formContent}</div>
     </div>
   );
 }

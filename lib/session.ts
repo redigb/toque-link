@@ -1,10 +1,8 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { env } from "./env";
 
-const SECRET_KEY = new TextEncoder().encode(
-  process.env.SESSION_SECRET ||
-    "secreto_por_defecto_de_al_menos_32_bytes_para_jwt_firmado"
-);
+const SECRET_KEY = new TextEncoder().encode(env.sessionSecret);
 
 export interface SessionPayload {
   email: string;

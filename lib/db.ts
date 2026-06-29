@@ -1,5 +1,6 @@
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
+import { env, getAwsCredentials } from "./env";
 
 // Evita recrear múltiples instancias del cliente en desarrollo debido al Hot Reloading de Next.js
 const globalForDynamo = globalThis as unknown as {
@@ -10,14 +11,8 @@ const globalForDynamo = globalThis as unknown as {
 const client =
   globalForDynamo.dynamoClient ??
   new DynamoDBClient({
-    region: process.env.AWS_REGION || "us-east-1",
-    credentials:
-      process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY
-        ? {
-            accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-            secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-          }
-        : undefined, // Vercel inyecta automáticamente variables de entorno globales en producción
+    region: env.awsRegion,
+    credentials: getAwsCredentials(), // Vercel inyecta credenciales si usas Marketplace/Storage integration.
   });
 
 if (process.env.NODE_ENV !== "production") {

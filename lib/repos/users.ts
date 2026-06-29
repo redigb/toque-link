@@ -1,7 +1,8 @@
 import { db } from "../db";
 import { GetCommand, PutCommand } from "@aws-sdk/lib-dynamodb";
+import { env } from "../env";
 
-const TABLE_NAME = process.env.DYNAMODB_TABLE_NAME || "TapLink";
+const TABLE_NAME = env.dynamoTableName;
 
 export interface UserProfile {
   email: string;

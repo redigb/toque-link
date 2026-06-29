@@ -1,11 +1,13 @@
 import { db } from "../db";
 import { GetCommand, PutCommand, UpdateCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
+import { env } from "../env";
 
-const TABLE_NAME = process.env.DYNAMODB_TABLE_NAME || "TapLink";
+const TABLE_NAME = env.dynamoTableName;
 
 export interface StoreTheme {
   accentColor: string;
   cardStyle: "glass" | "flat" | "outline";
+  colorMode?: "light" | "dark";
   logoUrl?: string;
   welcomeMsg?: string;
   bannerUrl?: string;
@@ -60,9 +62,10 @@ export async function createStore(
     ownerEmail: ownerEmail.toLowerCase(),
     plan: "FREE",
     theme: {
-      accentColor: "#3b82f6", // Azul por defecto
+      accentColor: "#14b8a6",
       cardStyle: "glass",
-      welcomeMsg: "¡Bienvenidos a nuestro catálogo digital!",
+      colorMode: "light",
+      welcomeMsg: "Productos claros, pedidos simples y una vitrina lista para compartir.",
     },
     visitCount: 0,
     createdAt: new Date().toISOString(),
@@ -258,4 +261,3 @@ export async function getStoreWithProducts(
     return { store: null, products: [] };
   }
 }
-

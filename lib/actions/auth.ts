@@ -5,6 +5,8 @@ import { getStore, createStore } from "../repos/stores";
 import { getUserByEmail, createUser, hashPassword } from "../repos/users";
 import { createSession, deleteSession } from "../session";
 import { redirect } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../auth-options";
 
 // Esquemas de validación con Zod
 const registerSchema = z.object({
@@ -20,6 +22,11 @@ const registerSchema = z.object({
 const loginSchema = z.object({
   email: z.string().email("Email inválido"),
   password: z.string().min(1, "La contraseña es requerida"),
+});
+
+const googleRegisterSchema = registerSchema.omit({
+  email: true,
+  password: true,
 });
 
 export type ActionState = {
@@ -95,6 +102,65 @@ export async function registerMerchant(
   }
 
   // Redireccionar al dashboard después del registro exitoso
+  redirect("/dashboard");
+}
+
+/**
+ * Completa el alta de tienda para un usuario autenticado con Google.
+ */
+export async function registerGoogleMerchant(
+  prevState: any,
+  formData: FormData
+): Promise<ActionState> {
+  const authSession = await getServerSession(authOptions);
+  const email = authSession?.user?.email?.toLowerCase().trim();
+
+  if (!email) {
+    return {
+      success: false,
+      message: "No pudimos validar tu cuenta de Google. Intenta iniciar sesión nuevamente.",
+    };
+  }
+
+  const storeName = formData.get("storeName") as string;
+  const slug = formData.get("slug") as string;
+  const result = googleRegisterSchema.safeParse({ storeName, slug });
+
+  if (!result.success) {
+    const errors: Record<string, string> = {};
+    result.error.issues.forEach((issue) => {
+      if (issue.path[0]) errors[issue.path[0] as string] = issue.message;
+    });
+    return { success: false, errors };
+  }
+
+  const sanitizedSlug = slug.toLowerCase().trim();
+
+  try {
+    const existingStore = await getStore(sanitizedSlug);
+    if (existingStore) {
+      return {
+        success: false,
+        errors: { slug: "Este enlace de tienda ya está en uso. Elige otro." },
+      };
+    }
+
+    const existingUser = await getUserByEmail(email);
+    if (existingUser) {
+      await createSession({ email: existingUser.email, storeSlug: existingUser.storeSlug });
+    } else {
+      await createUser(email, sanitizedSlug, "oauth:google");
+      await createStore(sanitizedSlug, email, storeName);
+      await createSession({ email, storeSlug: sanitizedSlug });
+    }
+  } catch (error: any) {
+    console.error("Error al completar registro con Google:", error);
+    return {
+      success: false,
+      message: "Ocurrió un error inesperado al crear tu tienda.",
+    };
+  }
+
   redirect("/dashboard");
 }
 
@@ -175,4 +241,3 @@ export async function checkSlugAvailability(slug: string): Promise<boolean> {
   const store = await getStore(sanitized);
   return store === null;
 }
-

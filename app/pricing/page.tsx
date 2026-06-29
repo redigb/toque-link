@@ -1,215 +1,287 @@
 import Link from "next/link";
-import { Check, X, ArrowLeft, HelpCircle } from "lucide-react";
-import ThemeToggle from "@/components/ThemeToggle";
+import { Check, HelpCircle, Sparkles } from "lucide-react";
+import Header from "@/components/Header";
+
+const plans = [
+  {
+    name: "Primer Catalogo",
+    badge: "Gratis",
+    price: "S/ 0",
+    cadence: "por siempre",
+    description: "Para publicar tu primera vitrina, validar productos y compartir un link simple con tus clientes.",
+    cta: "Empezar gratis",
+    href: "/login?tab=register",
+    visual: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85",
+    featured: false,
+    items: [
+      "Hasta 15 productos visibles",
+      "Catalogo publico para compartir",
+      "Colores basicos de marca",
+      "Pedidos enviados por WhatsApp",
+      "Ideal para probar tu primera vitrina",
+    ],
+  },
+  {
+    name: "Catalogo de Marca",
+    badge: "Pro",
+    price: "S/ 30",
+    cadence: "al mes",
+    description: "Para negocios que ya venden y necesitan verse mas profesionales, subir mas productos y ordenar mejor los pedidos.",
+    cta: "Crear catalogo Pro",
+    href: "/login?tab=register",
+    visual: "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1000&q=85",
+    featured: true,
+    items: [
+      "Productos e imagenes ilimitados",
+      "Personalizacion visual completa",
+      "Pedidos guardados en tu panel",
+      "Metricas para entender visitas",
+      "Preparado para crecer con tu marca",
+    ],
+  },
+];
+
+const comparisons = [
+  ["Productos", "15 productos", "Ilimitados"],
+  ["Imagen de marca", "Colores basicos", "Estilo completo"],
+  ["Pedidos", "Por WhatsApp", "WhatsApp + registro"],
+  ["Crecimiento", "Para empezar", "Para vender con mas orden"],
+];
+
+const fitCards = [
+  {
+    title: "Estoy empezando",
+    text: "El plan gratuito te permite publicar un catalogo real, compartirlo en redes y medir si tus clientes interactuan.",
+    image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    title: "Ya vendo cada semana",
+    text: "El plan Pro te conviene si necesitas mas productos, mejor presentacion y pedidos mas faciles de revisar.",
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80",
+  },
+];
+
+const faqs = [
+  {
+    q: "¿Puedo empezar gratis y cambiar luego?",
+    a: "Si. Puedes publicar tu primer catalogo gratis y pasar a Pro cuando necesites mas productos o una imagen mas completa.",
+  },
+  {
+    q: "¿Mis clientes tienen que crear cuenta?",
+    a: "No. Tus clientes solo abren el link, ven tus productos y te envian el pedido por el canal que definas.",
+  },
+  {
+    q: "¿ToqueLink cobra comision por pedido?",
+    a: "No. Los pedidos se organizan para que el cliente te contacte directo. No cobramos porcentaje por venta.",
+  },
+  {
+    q: "¿Que pasa si tengo muchos productos?",
+    a: "Para catalogos grandes, el plan Pro es el indicado porque no limita la cantidad de productos ni imagenes.",
+  },
+];
+
+function PlanCard({ plan }: { plan: (typeof plans)[number] }) {
+  return (
+    <article
+      className={`group relative overflow-hidden rounded-[2.5rem] border p-5 shadow-2xl transition-transform duration-500 hover:-translate-y-1 ${
+        plan.featured
+          ? "border-accent-teal/40 bg-slate-950 text-white shadow-accent-teal/10"
+          : "border-border-accent bg-surface/40 text-primary-text shadow-slate-950/5"
+      }`}
+    >
+      {plan.featured && (
+        <div className="absolute right-6 top-6 z-20 rounded-full bg-accent-teal px-4 py-2 text-xs font-black uppercase tracking-[0.12em] text-white">
+          Recomendado
+        </div>
+      )}
+
+      <div className="relative mb-7 aspect-[4/3] overflow-hidden rounded-[2rem] bg-slate-950">
+        <div
+          role="img"
+          aria-label={plan.name}
+          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+          style={{ backgroundImage: `url(${plan.visual})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent" />
+        <div className="absolute bottom-5 left-5 right-5 text-white">
+          <p className="text-sm font-black uppercase tracking-[0.14em] text-white/60">{plan.badge}</p>
+          <h2 className="mt-2 text-4xl font-black leading-[0.9] tracking-[-0.06em]">{plan.name}</h2>
+        </div>
+      </div>
+
+      <div className="px-2 pb-2">
+        <p className={`text-base font-semibold leading-relaxed ${plan.featured ? "text-white/70" : "text-secondary-text"}`}>
+          {plan.description}
+        </p>
+
+        <div className="my-8 flex items-end gap-2">
+          <span className="text-6xl font-black tracking-[-0.07em]">{plan.price}</span>
+          <span className={`pb-2 text-sm font-black ${plan.featured ? "text-white/50" : "text-secondary-text"}`}>/{plan.cadence}</span>
+        </div>
+
+        <ul className="mb-8 grid gap-4">
+          {plan.items.map((item) => (
+            <li key={item} className={`flex items-start gap-3 text-sm font-bold ${plan.featured ? "text-white/82" : "text-primary-text"}`}>
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-teal" />
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <Link
+          href={plan.href}
+          className={`block rounded-full px-6 py-4 text-center text-sm font-black transition-all active:scale-[0.98] ${
+            plan.featured
+              ? "bg-white text-slate-950 hover:opacity-90"
+              : "border border-border-accent bg-primary-text text-background hover:opacity-90"
+          }`}
+        >
+          {plan.cta}
+        </Link>
+      </div>
+    </article>
+  );
+}
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-accent-teal/30 selection:text-accent-teal flex flex-col justify-between relative overflow-hidden">
-      {/* Luces decorativas de fondo */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent-teal/[0.04] dark:bg-accent-teal/10 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-accent-teal/[0.02] dark:bg-accent-teal/5 rounded-full blur-[130px] pointer-events-none" />
+    <div className="min-h-screen bg-background text-foreground">
+      <Header />
 
-      {/* HEADER */}
-      <header className="sticky top-0 z-50 w-full border-b border-border-accent bg-background/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-accent-teal to-blue-600 flex items-center justify-center shadow-lg shadow-accent-teal/20 group-hover:scale-105 transition-transform">
-              <span className="font-extrabold text-white text-lg tracking-tighter">T</span>
+      <main>
+        <section className="relative overflow-hidden bg-slate-950 px-5 pb-24 pt-36 text-white sm:px-8 lg:pb-32 lg:pt-44">
+          <div
+            role="img"
+            aria-label="Catalogos digitales para negocios"
+            className="absolute inset-0 bg-cover bg-center opacity-35"
+            style={{ backgroundImage: "url(https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=85)" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/45" />
+
+          <div className="relative z-10 mx-auto max-w-[92rem]">
+            <div className="grid gap-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
+              <div>
+                <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Planes ToqueLink</p>
+                <h1 className="mt-6 max-w-5xl text-6xl font-black leading-[0.86] tracking-[-0.075em] sm:text-8xl lg:text-9xl">
+                  Elige como quieres crecer tu catalogo.
+                </h1>
+              </div>
+              <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6 backdrop-blur-xl">
+                <p className="text-xl font-bold leading-relaxed text-white/75">
+                  Empieza con un link simple. Cuando tu vitrina necesite mas productos, estilo y orden, sube a Pro.
+                </p>
+              </div>
             </div>
-            <span className="font-bold text-xl tracking-tight text-primary-text group-hover:text-accent-teal transition-colors">
-              Toque<span className="text-accent-teal">Link</span>
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-4">
-            <ThemeToggle />
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 text-sm font-medium text-secondary-text hover:text-primary-text transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" /> Volver al Inicio
-            </Link>
           </div>
-        </div>
-      </header>
+        </section>
 
-      {/* CONTENIDO PRINCIPAL */}
-      <main className="max-w-6xl mx-auto px-6 py-16 md:py-24 w-full flex-1">
-        {/* Encabezado */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <h1 className="text-4xl sm:text-5xl font-black text-primary-text tracking-tight leading-none">
-            Planes simples y <br />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-accent-teal to-blue-600">
-              transparentes
-            </span>
-          </h1>
-          <p className="text-secondary-text text-base max-w-xl mx-auto">
-            Elige el plan ideal para tu negocio. Empieza gratis hoy mismo y escala cuando lo necesites, sin contratos ocultos.
-          </p>
-        </div>
+        <section className="px-5 py-20 sm:px-8 lg:py-28">
+          <div className="mx-auto grid max-w-[92rem] gap-6 lg:grid-cols-2">
+            {plans.map((plan) => (
+              <PlanCard key={plan.name} plan={plan} />
+            ))}
+          </div>
+        </section>
 
-        {/* Rejilla de planes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch mb-24">
-          {/* Plan Free */}
-          <div className="p-8 rounded-card bg-surface/30 border border-border-accent backdrop-blur-md flex flex-col justify-between relative transition-colors">
+        <section className="bg-surface/35 px-5 py-20 sm:px-8 lg:py-28">
+          <div className="mx-auto max-w-[92rem]">
+            <div className="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+              <div>
+                <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Comparacion clara</p>
+                <h2 className="mt-5 text-5xl font-black leading-[0.95] tracking-[-0.06em] text-primary-text sm:text-6xl">
+                  Lo que cambia al pasar a Pro.
+                </h2>
+              </div>
+              <p className="max-w-2xl text-xl font-semibold leading-relaxed text-secondary-text lg:justify-self-end">
+                No se trata de pagar por tecnologia. Se trata de tener una vitrina mas completa, mas ordenada y mas lista para vender.
+              </p>
+            </div>
+
+            <div className="overflow-hidden rounded-[2rem] border border-border-accent bg-background">
+              {comparisons.map(([label, free, pro], index) => (
+                <div key={label} className={`grid gap-0 md:grid-cols-3 ${index > 0 ? "border-t border-border-accent" : ""}`}>
+                  <div className="p-6 text-lg font-black text-primary-text">{label}</div>
+                  <div className="border-t border-border-accent p-6 text-base font-bold text-secondary-text md:border-l md:border-t-0">{free}</div>
+                  <div className="border-t border-border-accent bg-primary-text p-6 text-base font-black text-background md:border-l md:border-t-0">{pro}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 py-20 sm:px-8 lg:py-28">
+          <div className="mx-auto max-w-[92rem]">
+            <div className="mb-12 text-center">
+              <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Que plan te conviene</p>
+              <h2 className="mx-auto mt-5 max-w-4xl text-5xl font-black leading-[0.95] tracking-[-0.06em] text-primary-text sm:text-6xl">
+                Segun el momento de tu negocio.
+              </h2>
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-2">
+              {fitCards.map((card) => (
+                <article key={card.title} className="group relative min-h-[470px] overflow-hidden rounded-[2.25rem] bg-slate-950 p-7 text-white">
+                  <div
+                    role="img"
+                    aria-label={card.title}
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                    style={{ backgroundImage: `url(${card.image})` }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent" />
+                  <div className="relative z-10 flex h-full min-h-[410px] flex-col justify-end">
+                    <h3 className="text-5xl font-black leading-[0.9] tracking-[-0.06em]">{card.title}</h3>
+                    <p className="mt-5 max-w-xl text-lg font-semibold leading-relaxed text-white/75">{card.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-primary-text px-5 py-20 text-background sm:px-8 lg:py-28">
+          <div className="mx-auto grid max-w-[92rem] gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <div className="mb-6">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-secondary-text bg-surface/60 border border-border-accent px-2.5 py-1 rounded-full">
-                  Básico
-                </span>
-              </div>
-              <h3 className="text-2xl font-extrabold text-primary-text mb-2">Plan Gratuito</h3>
-              <p className="text-secondary-text text-xs mb-6">Ideal para emprendedores y pequeños comercios.</p>
-              
-              <div className="flex items-baseline gap-1 mb-8">
-                <span className="text-5xl font-black text-primary-text">S/ 0</span>
-                <span className="text-secondary-text text-xs font-semibold">/ por siempre</span>
-              </div>
-              
-              <ul className="space-y-4 mb-8 text-xs text-secondary-text">
-                <li className="flex items-center gap-3">
-                  <Check className="w-4 h-4 text-accent-teal shrink-0" /> Hasta 15 productos en catálogo
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check className="w-4 h-4 text-accent-teal shrink-0" /> Personalización básica de colores
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check className="w-4 h-4 text-accent-teal shrink-0" /> Pedidos ilimitados por WhatsApp
-                </li>
-                <li className="flex items-center gap-3 text-secondary-text/50 line-through">
-                  <X className="w-4 h-4 text-secondary-text/30 shrink-0" /> Soporte prioritario
-                </li>
-                <li className="flex items-center gap-3 text-secondary-text/50 line-through">
-                  <X className="w-4 h-4 text-secondary-text/30 shrink-0" /> Integración de cobros directos
-                </li>
-              </ul>
+              <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Preguntas frecuentes</p>
+              <h2 className="mt-5 text-5xl font-black leading-[0.95] tracking-[-0.06em] sm:text-6xl">
+                Sin letra chica.
+              </h2>
             </div>
-            <Link
-              href="/login?tab=register"
-              className="w-full py-3.5 px-4 rounded-btn font-bold bg-surface border border-border-accent text-secondary-text hover:text-primary-text hover:bg-border-accent text-center transition-all active:scale-[0.98] block text-xs cursor-pointer"
-            >
-              Comenzar Gratis
-            </Link>
+            <div className="grid gap-4">
+              {faqs.map((faq) => (
+                <article key={faq.q} className="rounded-[2rem] border border-background/10 bg-background/[0.04] p-6">
+                  <div className="flex items-start gap-3">
+                    <HelpCircle className="mt-1 h-5 w-5 shrink-0 text-accent-teal" />
+                    <div>
+                      <h3 className="text-xl font-black tracking-[-0.035em]">{faq.q}</h3>
+                      <p className="mt-3 text-base font-semibold leading-relaxed text-background/60">{faq.a}</p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
+        </section>
 
-          {/* Plan Pro */}
-          <div className="p-8 rounded-card bg-surface/80 border border-accent-teal/20 backdrop-blur-md flex flex-col justify-between relative shadow-2xl hover:border-accent-teal/30 transition-colors">
-            {/* Badge Recomendado */}
-            <div className="absolute top-0 right-8 bg-accent-teal text-white text-[9px] font-extrabold uppercase tracking-wider py-1.5 px-4 rounded-b-xl shadow-lg shadow-accent-teal/10">
-              Recomendado
-            </div>
-            
-            <div>
-              <div className="mb-6">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-accent-teal bg-accent-teal/10 border border-accent-teal/20 px-2.5 py-1 rounded-full">
-                  Completo
-                </span>
-              </div>
-              <h3 className="text-2xl font-extrabold text-primary-text mb-2">Plan Pro</h3>
-              <p className="text-secondary-text text-xs mb-6">Herramientas profesionales para escalar tus ventas.</p>
-              
-              <div className="flex items-baseline gap-1 mb-8">
-                <span className="text-5xl font-black text-primary-text">S/ 30</span>
-                <span className="text-secondary-text text-xs font-semibold">/ al mes</span>
-              </div>
-              
-              <ul className="space-y-4 mb-8 text-xs text-primary-text">
-                <li className="flex items-center gap-3">
-                  <Check className="w-4 h-4 text-accent-teal shrink-0" /> Productos e imágenes ilimitados
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check className="w-4 h-4 text-accent-teal shrink-0" /> Personalización visual completa (temas y estilos)
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check className="w-4 h-4 text-accent-teal shrink-0" /> Registro de pedidos entrantes en el dashboard
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check className="w-4 h-4 text-accent-teal shrink-0" /> Métricas avanzadas de visitas al catálogo
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check className="w-4 h-4 text-accent-teal shrink-0" /> Integración de pasarela de pruebas (Stripe Checkout)
-                </li>
-              </ul>
-            </div>
-            <Link
-              href="/login?tab=register"
-              className="w-full py-3.5 px-4 rounded-btn font-bold bg-primary-text text-background hover:opacity-90 text-center transition-all shadow-lg shadow-primary-text/10 active:scale-[0.98] block text-xs cursor-pointer"
-            >
-              Obtener Plan Pro
-            </Link>
-          </div>
-        </div>
-
-        {/* SECCIÓN FAQ */}
-        <div id="faq" className="max-w-4xl mx-auto border-t border-border-accent pt-16">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-primary-text tracking-tight">
-              Preguntas Frecuentes
+        <section className="px-5 py-20 text-center sm:px-8 lg:py-28">
+          <div className="mx-auto max-w-5xl rounded-[2.5rem] border border-border-accent bg-surface/40 p-8 sm:p-12">
+            <Sparkles className="mx-auto h-8 w-8 text-accent-teal" />
+            <h2 className="mt-6 text-5xl font-black leading-[0.92] tracking-[-0.06em] text-primary-text sm:text-7xl">
+              Publica tu catalogo hoy.
             </h2>
-            <p className="text-secondary-text text-xs mt-1">
-              Todo lo que necesitas saber sobre los planes y el funcionamiento de ToqueLink.
+            <p className="mx-auto mt-6 max-w-2xl text-xl font-semibold leading-relaxed text-secondary-text">
+              No necesitas una web compleja para empezar. Necesitas una vitrina clara que tus clientes entiendan rapido.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-2">
-              <div className="flex items-start gap-2.5">
-                <HelpCircle className="w-4 h-4 text-accent-teal shrink-0 mt-0.5" />
-                <h4 className="font-bold text-primary-text text-sm">¿Cómo funciona el checkout por WhatsApp?</h4>
-              </div>
-              <p className="text-secondary-text text-xs pl-[26px] leading-relaxed">
-                Tus clientes entran a tu enlace de ToqueLink, seleccionan los productos que desean en un carrito ligero y, al confirmar, son redirigidos a WhatsApp con un mensaje pre-formateado. No pagas comisiones por transacción.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-start gap-2.5">
-                <HelpCircle className="w-4 h-4 text-accent-teal shrink-0 mt-0.5" />
-                <h4 className="font-bold text-primary-text text-sm">¿Puedo cambiar de plan en cualquier momento?</h4>
-              </div>
-              <p className="text-secondary-text text-xs pl-[26px] leading-relaxed">
-                Sí. Puedes iniciar con el Plan Gratuito y actualizar al Plan Pro desde tu panel de control en la sección de facturación cuando necesites subir más productos o habilitar la previsualización en vivo avanzada.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-start gap-2.5">
-                <HelpCircle className="w-4 h-4 text-accent-teal shrink-0 mt-0.5" />
-                <h4 className="font-bold text-primary-text text-sm">¿Dónde se guardan las fotos de mis productos?</h4>
-              </div>
-              <p className="text-secondary-text text-xs pl-[26px] leading-relaxed">
-                Todas las imágenes se suben de forma segura y directa a buckets de Amazon S3 mediante URLs firmadas, garantizando una carga en milisegundos para tus compradores.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-start gap-2.5">
-                <HelpCircle className="w-4 h-4 text-accent-teal shrink-0 mt-0.5" />
-                <h4 className="font-bold text-primary-text text-sm">¿Tengo un límite de pedidos mensuales?</h4>
-              </div>
-              <p className="text-secondary-text text-xs pl-[26px] leading-relaxed">
-                No. ToqueLink no limita tus ventas. Puedes recibir todos los pedidos que tu negocio genere en ambos planes sin ningún costo adicional.
-              </p>
+            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+              <Link href="/login?tab=register" className="rounded-full bg-primary-text px-8 py-4 text-sm font-black text-background hover:opacity-90">
+                Crear mi catalogo
+              </Link>
+              <Link href="/" className="rounded-full border border-border-accent bg-background px-8 py-4 text-sm font-black text-primary-text hover:bg-border-accent/60">
+                Volver a la landing
+              </Link>
             </div>
           </div>
-        </div>
+        </section>
       </main>
-
-      {/* FOOTER */}
-      <footer className="border-t border-border-accent bg-surface/30 py-12 w-full mt-auto">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-accent-teal flex items-center justify-center">
-              <span className="font-bold text-white text-sm">T</span>
-            </div>
-            <span className="font-bold text-primary-text text-sm">ToqueLink</span>
-          </div>
-
-          <p className="text-secondary-text text-[10px] text-center md:text-right">
-            &copy; 2026 ToqueLink. Todos los derechos reservados. Desarrollado para la Hackathon H0.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }

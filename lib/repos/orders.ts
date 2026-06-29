@@ -1,8 +1,9 @@
 import { db } from "../db";
 import { QueryCommand, PutCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { ulid } from "ulid";
+import { env } from "../env";
 
-const TABLE_NAME = process.env.DYNAMODB_TABLE_NAME || "TapLink";
+const TABLE_NAME = env.dynamoTableName;
 
 export interface OrderItem {
   productId: string;
