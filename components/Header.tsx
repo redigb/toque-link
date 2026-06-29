@@ -16,7 +16,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm font-semibold text-white/70 md:flex">
-          <Link href="/#essence" className="transition-colors hover:text-white">Esencia</Link>
+          <Link href="/#essence" className="transition-colors hover:text-white">Essence</Link>
           <Link href="/#features" className="transition-colors hover:text-white">System</Link>
           <Link href="/pricing" className="transition-colors hover:text-white">Pricing</Link>
         </nav>

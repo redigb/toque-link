@@ -588,14 +588,14 @@ export default function ProductsManager({
       {products.length === 0 ? (
         <div className="text-center py-20 border-2 border-dashed border-border-accent rounded-xl bg-surface/30 flex flex-col items-center justify-center">
           <p className="text-secondary-text text-sm font-semibold mb-4">
-            Todavía no tienes productos publicados.
+            You do not have published products yet.
           </p>
           <button
             type="button"
             onClick={handleOpenCreate}
             className="px-5 py-3 rounded-full font-black bg-primary-text text-background hover:opacity-90 transition-all active:scale-[0.98] text-sm cursor-pointer"
           >
-            Agregar primer producto
+            Add first product
           </button>
         </div>
       ) : (
@@ -621,12 +621,12 @@ export default function ProductsManager({
                   {product.inStock ? (
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-slate-950/85 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
-                      En stock
+                      In Stock
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-rose-950/90 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
                       <span className="h-1.5 w-1.5 rounded-full bg-rose-300" />
-                      Agotado
+                      Out of Stock
                     </span>
                   )}
                 </div>
@@ -656,14 +656,14 @@ export default function ProductsManager({
                     <button
                       onClick={() => handleOpenEdit(product)}
                       className="p-2 rounded-full bg-background border border-border-accent text-secondary-text hover:text-primary-text hover:bg-surface transition-colors flex items-center justify-center cursor-pointer"
-                      title="Editar"
+                      title="Edit"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => handleDelete(product.id)}
                       className="p-2 rounded-full bg-background border border-border-accent text-rose-500 hover:bg-rose-500/10 transition-colors flex items-center justify-center cursor-pointer"
-                      title="Eliminar"
+                      title="Delete"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

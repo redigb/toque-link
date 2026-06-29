@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
 
   if (!stripeKey || !webhookSecret || stripeKey.startsWith("sk_test_tu")) {
     return NextResponse.json(
-      { error: "Stripe está deshabilitado en esta instalación." },
+      { error: "Stripe is disabled in this installation." },
       { status: 503 }
     );
   }
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
   try {
     event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
   } catch (err: any) {
-    console.error(`❌ Error de validación de firma de webhook: ${err.message}`);
+    console.error(`Webhook signature validation error: ${err.message}`);
     return NextResponse.json({ error: `Webhook Error: ${err.message}` }, { status: 400 });
   }
 
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
         const subscriptionId = session.subscription as string;
 
         if (storeSlug && subscriptionId) {
-          console.log(`✅ Suscripción Pro completada para la tienda: ${storeSlug}`);
+          console.log(`Pro subscription completed for store: ${storeSlug}`);
           await updateStoreSubscription(storeSlug, "active", "PRO", subscriptionId);
         }
         break;
@@ -54,19 +54,19 @@ export async function POST(request: NextRequest) {
         const storeSlug = subscription.metadata?.storeSlug;
 
         if (storeSlug) {
-          console.log(`⚠️ Suscripción cancelada para la tienda: ${storeSlug}. Degradando a FREE.`);
+          console.log(`Subscription canceled for store: ${storeSlug}. Downgrading to FREE.`);
           await updateStoreSubscription(storeSlug, "canceled", "FREE", undefined);
         }
         break;
       }
 
       default:
-        console.log(`ℹ️ Evento no manejado en este MVP: ${event.type}`);
+        console.log(`Unhandled event in this MVP: ${event.type}`);
     }
 
     return NextResponse.json({ received: true });
   } catch (error) {
-    console.error("Error al procesar webhook en base de datos:", error);
+    console.error("Error processing webhook in database:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

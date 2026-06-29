@@ -44,7 +44,7 @@ function LoginContent() {
       <div className="relative hidden h-full overflow-hidden bg-slate-950 p-7 text-white md:flex md:flex-col md:justify-between xl:p-9">
         <div
           role="img"
-          aria-label="Negocio preparando su catalogo digital"
+          aria-label="Business preparing its digital catalog"
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${loginVisual})` }}
         />

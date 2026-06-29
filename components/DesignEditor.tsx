@@ -193,7 +193,7 @@ export default function DesignEditor({
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-950 dark:bg-white dark:text-slate-950 text-white hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-xs border border-white/5"
               >
                 <Upload className="w-3.5 h-3.5" />
-                {value ? "Cambiar Imagen" : "Subir Archivo"}
+                {value ? "Change Image" : "Upload File"}
               </label>
             </div>
             <p className="text-[10px] text-secondary-text font-medium mt-1.5">
@@ -633,7 +633,7 @@ export default function DesignEditor({
                 {theme.showHeroBanner !== false && (
                   <div className={`p-4 rounded-xl border border-[var(--border-color)] bg-[var(--surface)] text-center space-y-2 relative overflow-hidden`}>
                     {theme.bannerUrl && (
-                      <img src={theme.bannerUrl} alt="Portada" className="absolute inset-0 w-full h-full object-cover opacity-15" />
+                      <img src={theme.bannerUrl} alt="Cover" className="absolute inset-0 w-full h-full object-cover opacity-15" />
                     )}
                     <h4 className="text-xs font-black uppercase tracking-wider relative z-10">{storeName}</h4>
                     <p className="text-[9px] text-secondary-text font-medium leading-relaxed max-w-[220px] mx-auto relative z-10">

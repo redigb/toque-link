@@ -33,7 +33,7 @@ export default function ImageCarousel({ images, productTitle }: ImageCarouselPro
       <div className="relative aspect-[4/3] md:aspect-square w-full rounded-xl overflow-hidden bg-background border border-border-accent/60 flex items-center justify-center group shadow-xs">
         <img
           src={images[currentIndex]}
-          alt={`${productTitle} - Imagen ${currentIndex + 1}`}
+          alt={`${productTitle} - Image ${currentIndex + 1}`}
           className="w-full h-full object-cover transition-all duration-500 ease-out"
         />
 
@@ -43,14 +43,14 @@ export default function ImageCarousel({ images, productTitle }: ImageCarouselPro
             <button
               onClick={prevImage}
               className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-background/85 backdrop-blur-xs border border-border-accent/50 text-primary-text flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-background cursor-pointer active:scale-95"
-              aria-label="Imagen anterior"
+              aria-label="Previous image"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={nextImage}
               className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-background/85 backdrop-blur-xs border border-border-accent/50 text-primary-text flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-background cursor-pointer active:scale-95"
-              aria-label="Siguiente imagen"
+              aria-label="Next image"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

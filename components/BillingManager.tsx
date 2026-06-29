@@ -21,7 +21,7 @@ export default function BillingManager({
 
   const handleUpgrade = async () => {
     if (isStripeDisabled) {
-      setErrorMessage("Stripe está deshabilitado. Usa Activate PRO (Bypass).");
+      setErrorMessage("Stripe is disabled. Use Activate PRO (Bypass).");
       return;
     }
 

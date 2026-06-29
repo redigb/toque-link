@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   // 1. Validar la sesión del comerciante
   const merchantSession = await getSession();
   if (!merchantSession) {
-    return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
   const stripeKey = process.env.STRIPE_SECRET_KEY;
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Stripe está deshabilitado en esta instalación.",
+          "Stripe is disabled in this installation.",
       },
       { status: 503 }
     );
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
             product_data: {
               name: "ToqueLink Pro Plan",
               description:
-                "Productos ilimitados, temas visuales avanzados y métricas nativas.",
+                "Unlimited products, advanced visual themes and native metrics.",
             },
             unit_amount: 800, // $8.00 USD
             recurring: {
@@ -68,14 +68,14 @@ export async function POST(request: NextRequest) {
     });
 
     if (!checkoutSession.url) {
-      throw new Error("No se pudo generar la URL de Stripe.");
+      throw new Error("Could not generate the Stripe URL.");
     }
 
     return NextResponse.json({ url: checkoutSession.url });
   } catch (error: any) {
-    console.error("Error al crear sesión de checkout:", error);
+    console.error("Error creating checkout session:", error);
     return NextResponse.json(
-      { error: error.message || "Error al procesar el pago." },
+      { error: error.message || "Error processing payment." },
       { status: 500 }
     );
   }

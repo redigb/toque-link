@@ -123,12 +123,12 @@ export default function CartPageView({ store }: CartPageViewProps) {
     setErrorMessage("");
 
     if (cart.length === 0) {
-      setErrorMessage("Agrega al menos un producto para enviar la solicitud.");
+      setErrorMessage("Add at least one product before sending the request.");
       return;
     }
 
     if (!buyerName.trim() || !buyerPhone.trim()) {
-      setErrorMessage("Ingresa tu nombre y WhatsApp para coordinar el pedido.");
+      setErrorMessage("Enter your name and WhatsApp number to coordinate the order.");
       return;
     }
 
@@ -158,7 +158,7 @@ export default function CartPageView({ store }: CartPageViewProps) {
         return;
       }
 
-      setErrorMessage(result.message || "No se pudo preparar la solicitud.");
+      setErrorMessage(result.message || "Could not prepare the request.");
     });
   };
 
@@ -186,13 +186,13 @@ export default function CartPageView({ store }: CartPageViewProps) {
               <ArrowLeft className="h-3.5 w-3.5" /> Keep browsing catalog
             </Link>
             <p className="text-[10px] font-extrabold uppercase tracking-widest text-accent-teal">
-              Carrito de compra
+              Shopping cart
             </p>
             <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-primary-text sm:text-4xl">
               Review your selection
             </h1>
             <p className="mt-1 text-sm font-semibold text-secondary-text">
-              Puedes abrir cada producto, ajustar cantidades y volver sin perder tu carrito.
+              You can open each product, adjust quantities and return without losing your cart.
             </p>
           </div>
 
@@ -201,13 +201,13 @@ export default function CartPageView({ store }: CartPageViewProps) {
               type="button"
               onClick={toggleColorMode}
               className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-accent bg-surface text-secondary-text transition-colors hover:text-primary-text"
-              title={colorMode === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-              aria-label={colorMode === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+              title={colorMode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={colorMode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             >
               {colorMode === "dark" ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-indigo-400" />}
             </button>
             <div className="rounded-xl border border-border-accent bg-surface px-4 py-3 text-sm font-extrabold text-primary-text shadow-xs">
-              {cartItemCount} producto{cartItemCount === 1 ? "" : "s"} · S/ {cartTotal.toFixed(2)}
+              {cartItemCount} product{cartItemCount === 1 ? "" : "s"} · S/ {cartTotal.toFixed(2)}
             </div>
           </div>
         </div>
@@ -248,7 +248,7 @@ export default function CartPageView({ store }: CartPageViewProps) {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-xs font-bold text-secondary-text">
-                        Sin imagen
+                        No image
                       </div>
                     )}
                   </Link>
@@ -263,7 +263,7 @@ export default function CartPageView({ store }: CartPageViewProps) {
                       </h2>
                     </Link>
                     <p className="mt-1 text-xs font-bold text-secondary-text">
-                      S/ {item.product.price.toFixed(2)} c/u
+                      S/ {item.product.price.toFixed(2)} each
                     </p>
 
                     <div className="mt-3 flex items-center gap-2 sm:hidden">
@@ -295,7 +295,7 @@ export default function CartPageView({ store }: CartPageViewProps) {
 
             <aside className="rounded-xl border border-border-accent bg-surface p-5 shadow-xs lg:sticky lg:top-6">
               <h2 className="text-lg font-extrabold tracking-tight text-primary-text">
-                Enviar solicitud
+                Send request
               </h2>
               <p className="mt-1 text-xs font-semibold text-secondary-text">
                 WhatsApp will open with the order summary to coordinate with {store.name}.
@@ -303,7 +303,7 @@ export default function CartPageView({ store }: CartPageViewProps) {
 
               <div className="my-5 space-y-2 border-y border-border-accent py-4 text-sm">
                 <div className="flex justify-between font-bold text-secondary-text">
-                  <span>Productos</span>
+                  <span>Products</span>
                   <span>{cartItemCount}</span>
                 </div>
                 <div className="flex justify-between text-xl font-extrabold text-primary-text">
@@ -321,12 +321,12 @@ export default function CartPageView({ store }: CartPageViewProps) {
 
                 <div>
                   <label className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-widest text-secondary-text">
-                    Nombre
+                    Name
                   </label>
                   <input
                     value={buyerName}
                     onChange={(event) => setBuyerName(event.target.value)}
-                    placeholder="Tu nombre"
+                    placeholder="Your name"
                     className="w-full rounded-lg border border-border-accent bg-background px-4 py-3 text-sm font-bold text-primary-text outline-none transition-colors placeholder:text-secondary-text/40 focus:border-accent-teal"
                   />
                 </div>
@@ -349,7 +349,7 @@ export default function CartPageView({ store }: CartPageViewProps) {
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-text px-5 py-3.5 text-sm font-extrabold text-background transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
-                  {isPending ? "Preparando..." : "Enviar por WhatsApp"}
+                  {isPending ? "Preparing..." : "Send through WhatsApp"}
                 </button>
               </form>
             </aside>

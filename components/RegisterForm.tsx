@@ -63,7 +63,7 @@ export default function RegisterForm({
       <form action={formAction} className="space-y-3.5 sm:space-y-4">
         {googleEmail && (
           <div className="rounded-[1.15rem] border border-emerald-500/25 bg-emerald-500/10 p-3 text-xs font-bold leading-relaxed text-emerald-600 dark:text-emerald-300 sm:rounded-[1.35rem] sm:text-sm">
-            Ya conectamos Google con {googleEmail}. Ahora solo elige el nombre publico de tu catalogo.
+            Google is connected with {googleEmail}. Now choose the public name for your catalog.
           </div>
         )}
 
@@ -193,14 +193,14 @@ export default function RegisterForm({
           {isPending ? (
             <span className="flex items-center justify-center gap-2">
               <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              Creando tu tienda...
+              Creating your store...
             </span>
           ) : (
-            googleEmail ? "Crear catalogo y entrar" : "Crear mi catalogo gratis"
+            googleEmail ? "Create catalog and enter" : "Create my free catalog"
           )}
         </button>
         <p className="text-center text-[11px] font-bold leading-relaxed text-secondary-text sm:text-xs">
-          Puedes cambiar fotos, colores y productos despues desde tu panel.
+          You can change photos, colors and products later from your dashboard.
         </p>
       </form>
     </div>
@@ -216,10 +216,10 @@ export default function RegisterForm({
       <div className="absolute -bottom-32 -right-32 h-64 w-64 rounded-full bg-primary-text/[0.05] blur-3xl pointer-events-none" />
 
       <h3 className="relative text-center text-3xl font-black leading-[0.95] tracking-[-0.06em] text-primary-text">
-        Crea tu catalogo
+        Create your catalog
       </h3>
       <p className="relative mb-6 mt-3 text-center text-sm font-semibold leading-relaxed text-secondary-text">
-        Publica un link claro para mostrar productos y recibir pedidos.
+        Publish a clear link to show products and receive orders.
       </p>
 
       <div className="relative">{formContent}</div>

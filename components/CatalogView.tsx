@@ -112,7 +112,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
         secondary: "#475569",
       };
 
-  const [selectedCategory, setSelectedCategory] = useState("Todos");
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [cart, setCart] = useState<CartItem[]>(() => getStoredCart(store.slug));
@@ -122,7 +122,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
   const [isPending, startTransition] = useTransition();
   const merchantPhone = store.whatsappPhone || "51999999999";
   const cleanMerchantPhone = merchantPhone.replace(/[^0-9]/g, "");
-  const whatsappMessage = `Hola ${store.name}, quiero hacer una consulta sobre sus productos.`;
+  const whatsappMessage = `Hi ${store.name}, I'd like to ask about your products.`;
   const whatsappUrl = `https://wa.me/${cleanMerchantPhone}?text=${encodeURIComponent(whatsappMessage)}`;
 
   const getProductWhatsappUrl = (product: Product) => {
@@ -148,7 +148,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
   // Filtrar productos
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
-      selectedCategory === "Todos" || product.category === selectedCategory;
+      selectedCategory === "All" || product.category === selectedCategory;
     const matchesSearch =
       !normalizedSearch ||
       [product.title, product.category, product.description]
@@ -367,8 +367,8 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
               onClick={toggleColorMode}
               type="button"
               className="w-8 h-8 rounded-lg border border-border-accent/60 bg-background/50 hover:bg-background hover:text-[var(--accent)] transition-all flex items-center justify-center text-secondary-text cursor-pointer active:scale-95 shadow-2xs"
-              title={colorMode === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-              aria-label={colorMode === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+              title={colorMode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={colorMode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             >
               {colorMode === "dark" ? <Sun className="w-3.5 h-3.5 text-amber-400 animate-spin-slow" /> : <Moon className="w-3.5 h-3.5 text-indigo-400" />}
             </button>
@@ -378,7 +378,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
               <button
                 onClick={() => setIsCartOpen(true)}
                 className="w-8 h-8 rounded-lg bg-[var(--accent)] text-white hover:brightness-110 transition-all flex items-center justify-center relative cursor-pointer active:scale-95 shadow-2xs border border-white/5"
-                title="Ver pedido actual"
+                title="View current order"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span className="absolute -top-1.5 -right-1.5 bg-rose-500 text-[8px] font-black text-white px-1.5 py-0.5 rounded-full leading-none border border-background">
@@ -401,7 +401,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
                 <div className="absolute -left-16 -top-16 w-80 h-80 bg-orange-355/10 rounded-full blur-3xl pointer-events-none" />
                 <div className="absolute -right-16 -bottom-16 w-80 h-80 bg-indigo-505/10 rounded-full blur-3xl pointer-events-none" />
                 {store.theme.bannerUrl && (
-                  <img src={store.theme.bannerUrl} alt="Portada" className="absolute inset-0 w-full h-full object-cover opacity-15" />
+                    <img src={store.theme.bannerUrl} alt="Cover" className="absolute inset-0 w-full h-full object-cover opacity-15" />
                 )}
 
                 <div className="relative z-10 flex justify-center">
@@ -438,7 +438,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
                     {categories.map((category, index) => {
                       const isSelected = selectedCategory === category;
                       const categoryCount =
-                        category === "Todos"
+                        category === "All"
                           ? products.length
                           : products.filter((p) => p.category === category).length;
                       const gradient = categoryGradients[index % categoryGradients.length];
@@ -489,7 +489,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
                     </h3>
                   </div>
                   <p className="text-xs font-bold text-secondary-text">
-                    {filteredProducts.length} producto{filteredProducts.length === 1 ? "" : "s"}
+                    {filteredProducts.length} product{filteredProducts.length === 1 ? "" : "s"}
                   </p>
                 </div>
 
@@ -527,13 +527,13 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
                           {product.inStock && (
                             <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-slate-950/85 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
                               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
-                              En stock
+                              In Stock
                             </span>
                           )}
 
                           {!product.inStock && (
                             <div className="absolute inset-0 bg-slate-950/65 flex items-center justify-center backdrop-blur-xs">
-                              <span className="px-3 py-1.5 rounded-lg text-[9px] font-extrabold bg-rose-500 text-white uppercase tracking-widest shadow-md">Agotado</span>
+                              <span className="px-3 py-1.5 rounded-lg text-[9px] font-extrabold bg-rose-500 text-white uppercase tracking-widest shadow-md">Out of Stock</span>
                             </div>
                           )}
                         </div>
@@ -568,7 +568,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
                                   onClick={() => addToCart(product)}
                                   className="rounded-lg border border-border-accent bg-background px-3 py-2 text-[10px] font-extrabold text-primary-text transition-all hover:border-[var(--accent)]/40 hover:text-[var(--accent)] active:scale-95 cursor-pointer"
                                 >
-                                  Carrito
+                                  Cart
                                 </button>
                                 <a
                                   href={getProductWhatsappUrl(product)}
@@ -576,7 +576,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
                                   rel="noreferrer"
                                   className="inline-flex items-center justify-center gap-1 rounded-lg bg-slate-950 px-3 py-2 text-[10px] font-extrabold text-white shadow-xs transition-all hover:opacity-90 active:scale-95 dark:bg-white dark:text-slate-950"
                                 >
-                                  <Send className="h-3 w-3" /> Consultar
+                                  <Send className="h-3 w-3" /> Inquire
                                 </a>
                               </div>
                             )}
@@ -600,12 +600,12 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
                     <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-500 via-rose-500 to-pink-500 p-6 text-white shadow-md border border-white/5 group">
                       <div className="absolute -right-8 -top-8 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none" />
                       <div className="relative z-10 space-y-4">
-                        <span className="inline-block px-2.5 py-0.5 rounded-md text-[9px] font-extrabold bg-white/20 text-white uppercase tracking-wider">Descuento Especial</span>
+                        <span className="inline-block px-2.5 py-0.5 rounded-md text-[9px] font-extrabold bg-white/20 text-white uppercase tracking-wider">Special Discount</span>
                         <div className="space-y-1">
                           <h4 className="text-2xl font-black tracking-tight leading-none">20% OFF</h4>
-                          <p className="text-xs font-bold text-white/95 uppercase tracking-wide">En Muebles de Sala</p>
+                          <p className="text-xs font-bold text-white/95 uppercase tracking-wide">On Living Room Furniture</p>
                         </div>
-                        <p className="text-[11px] text-white/80 font-medium leading-relaxed">Actualiza tu espacio con nuestros acabados de alta costura.</p>
+                        <p className="text-[11px] text-white/80 font-medium leading-relaxed">Upgrade your space with our premium finishes.</p>
                         <div className="pt-2">
                           <a
                             href={whatsappUrl}
@@ -641,7 +641,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
                         <div className="space-y-4">
                           <p className="text-xs text-white/85 font-semibold leading-relaxed">Premium fast WhatsApp shopping experience.</p>
                           <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[9px] font-bold text-white/60">
-                            <span>Desarrollado con ToqueLink</span>
+                            <span>Powered by ToqueLink</span>
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                           </div>
                         </div>
@@ -650,7 +650,7 @@ export default function CatalogView({ store, products }: CatalogViewProps) {
                   )}
 
                   <div className="rounded-2xl border border-border-accent bg-surface/75 p-5 backdrop-blur-md shadow-2xs space-y-4">
-                    <h4 className="text-[10px] font-extrabold tracking-wider uppercase text-secondary-text">Canal de Ventas Directo</h4>
+                    <h4 className="text-[10px] font-extrabold tracking-wider uppercase text-secondary-text">Direct Sales Channel</h4>
                     <p className="text-[11px] text-secondary-text font-semibold leading-relaxed">Pick your favorite items, go to cart and send them in a single message to coordinate.</p>
                   </div>
                 </aside>

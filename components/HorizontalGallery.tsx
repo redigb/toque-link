@@ -9,11 +9,11 @@ import GSAPReveal from "@/components/GSAPReveal";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const gallery = [
-  { title: "Cafe de especialidad", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Moda independiente", image: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Regalos y detalles", image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Cosmetica natural", image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Comida lista", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Specialty coffee", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Independent fashion", image: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Gifts and details", image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Natural cosmetics", image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=85" },
+  { title: "Ready-made meals", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=85" },
 ];
 
 export default function HorizontalGallery() {
@@ -63,10 +63,10 @@ export default function HorizontalGallery() {
         >
           <div>
             <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">
-              Galeria de usos
+              Use case gallery
             </p>
             <h2 className="mt-4 max-w-4xl text-5xl font-black leading-[0.95] tracking-[-0.06em] text-primary-text sm:text-6xl lg:text-7xl">
-              Un mismo link, muchas vitrinas posibles.
+              One link, many possible storefronts.
             </h2>
           </div>
         </GSAPReveal>
@@ -100,7 +100,7 @@ export default function HorizontalGallery() {
               {/* Card label */}
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <p className="text-sm font-black uppercase tracking-[0.14em] text-white/60">
-                  Catalogo
+                  Catalog
                 </p>
                 <h3 className="mt-2 text-3xl font-black tracking-[-0.05em] sm:text-4xl">
                   {item.title}
@@ -112,7 +112,7 @@ export default function HorizontalGallery() {
 
         {/* Scroll hint arrow */}
         <div className="absolute bottom-8 right-10 flex items-center gap-3 text-sm font-black uppercase tracking-[0.12em] text-secondary-text/50">
-          <span>Desliza</span>
+          <span>Scroll</span>
           <svg width="24" height="14" viewBox="0 0 24 14" fill="none" className="translate-y-px">
             <path d="M1 7h22M16 1l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

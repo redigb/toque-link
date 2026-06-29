@@ -85,7 +85,7 @@ const defaultCatalogContent = (accentColor: string) => (
     </div>
 
     <div className="p-2.5 border-t border-slate-800/60 bg-slate-900/30 flex items-center justify-between">
-      <span className="text-[7px] text-slate-600">toquelink.app/tu-tienda</span>
+      <span className="text-[7px] text-slate-600">toquelink.app/your-store</span>
       <div
         className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[8px] font-bold shadow-lg phone-cart-dot"
         style={{ backgroundColor: accentColor }}

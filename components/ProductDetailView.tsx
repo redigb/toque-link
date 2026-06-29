@@ -129,7 +129,7 @@ export default function ProductDetailView({
                 {store.name}
               </span>
               <span className="hidden sm:block text-[10px] font-bold text-secondary-text">
-                Ficha de producto · Compra por WhatsApp
+                Product details · WhatsApp purchase
               </span>
             </div>
           </Link>
@@ -145,7 +145,7 @@ export default function ProductDetailView({
               href={`/${store.slug}/carrito`}
               className="inline-flex items-center gap-2 rounded-lg border border-border-accent bg-surface px-3 py-2 text-xs font-bold text-primary-text transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
             >
-              <ShoppingCart className="w-3.5 h-3.5" /> Carrito
+              <ShoppingCart className="w-3.5 h-3.5" /> Cart
             </Link>
 
             <div className="hidden md:flex items-center gap-2">
@@ -217,12 +217,12 @@ export default function ProductDetailView({
                 {product.inStock ? (
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-slate-950/85 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
-                    En stock
+                    In Stock
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-rose-950/90 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-white shadow-lg backdrop-blur-md">
                     <span className="h-1.5 w-1.5 rounded-full bg-rose-300" />
-                    Agotado
+                    Out of Stock
                   </span>
                 )}
               </div>
@@ -254,9 +254,9 @@ export default function ProductDetailView({
                   </div>
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div>
-                      <span className="block text-secondary-text font-bold">Estado</span>
+                      <span className="block text-secondary-text font-bold">Status</span>
                       <span className="font-extrabold text-primary-text">
-                        {product.inStock ? "En stock" : "Agotado"}
+                        {product.inStock ? "In Stock" : "Out of Stock"}
                       </span>
                     </div>
                     <div>
@@ -274,7 +274,7 @@ export default function ProductDetailView({
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-widest text-secondary-text">
-                    Precio
+                    Price
                   </span>
                   <p className="mt-1 text-3xl font-extrabold text-primary-text tracking-tight">
                     S/ {product.price.toFixed(2)}
@@ -291,12 +291,12 @@ export default function ProductDetailView({
                   </a>
                 ) : (
                   <span className="inline-flex items-center justify-center rounded-xl border border-border-accent bg-surface px-5 py-3 text-xs font-extrabold uppercase text-secondary-text leading-none">
-                    No disponible
+                    Unavailable
                   </span>
                 )}
               </div>
               <p className="mt-3 text-xs font-semibold text-secondary-text">
-                El pedido se coordina directamente por WhatsApp con {store.name}.
+                The order is coordinated directly through WhatsApp with {store.name}.
               </p>
             </aside>
           </div>
@@ -307,7 +307,7 @@ export default function ProductDetailView({
           <section className="mt-16 space-y-6">
             <div className="border-t border-border-accent/40 pt-8">
               <h3 className="text-xl font-extrabold text-primary-text tracking-tight">
-                Productos Similares
+                Similar Products
               </h3>
               <p className="text-secondary-text text-xs font-semibold mt-1">
                 Explore more available options in the {store.name} catalog.
@@ -328,7 +328,7 @@ export default function ProductDetailView({
                         className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
                       />
                     ) : (
-                      <span className="text-secondary-text/30 text-xs">Sin Imagen</span>
+                      <span className="text-secondary-text/30 text-xs">No Image</span>
                     )}
                   </div>
                   <div className="p-3.5 flex flex-col justify-between flex-1 gap-2.5">
@@ -345,7 +345,7 @@ export default function ProductDetailView({
                         S/ {simProduct.price.toFixed(2)}
                       </span>
                       <span className="text-[9px] font-extrabold text-secondary-text group-hover:text-[var(--accent)] flex items-center gap-0.5 leading-none transition-colors">
-                        Ver <span>→</span>
+                        View <span>→</span>
                       </span>
                     </div>
                   </div>
@@ -359,7 +359,7 @@ export default function ProductDetailView({
       {/* Footer */}
       <footer className="text-center py-6 mt-12">
         <p className="text-[10px] text-secondary-text font-bold">
-          Desarrollado con ToqueLink &bull; Hackathon H0
+          Powered by ToqueLink &bull; Hackathon H0
         </p>
       </footer>
     </div>

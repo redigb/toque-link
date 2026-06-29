@@ -81,7 +81,7 @@ export async function createStore(
       accentColor: "#14b8a6",
       cardStyle: "glass",
       colorMode: "light",
-      welcomeMsg: "Productos claros, pedidos simples y una vitrina lista para compartir.",
+      welcomeMsg: "Clear products, simple orders and a storefront ready to share.",
     },
     visitCount: 0,
     createdAt: new Date().toISOString(),

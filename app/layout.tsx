@@ -11,7 +11,7 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: "ToqueLink | Catálogos digitales con identidad",
-  description: "Crea una vitrina digital personalizada para tu marca desde un solo link.",
+  description: "Create a custom digital storefront for your brand from a single link.",
 };
 
 export default function RootLayout({

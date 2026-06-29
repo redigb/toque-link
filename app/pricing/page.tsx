@@ -4,59 +4,59 @@ import Header from "@/components/Header";
 
 const plans = [
   {
-    name: "Primer Catalogo",
-    badge: "Gratis",
+    name: "Starter Catalog",
+    badge: "Free",
     price: "S/ 0",
-    cadence: "por siempre",
-    description: "Para publicar tu primera vitrina, validar productos y compartir un link simple con tus clientes.",
-    cta: "Empezar gratis",
+    cadence: "forever",
+    description: "For publishing your first storefront, validating products and sharing a simple link with customers.",
+    cta: "Start free",
     href: "/login?tab=register",
     visual: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85",
     featured: false,
     items: [
-      "Hasta 15 productos visibles",
-      "Catalogo publico para compartir",
-      "Colores basicos de marca",
-      "Pedidos enviados por WhatsApp",
-      "Ideal para probar tu primera vitrina",
+      "Up to 15 visible products",
+      "Public catalog to share",
+      "Basic brand colors",
+      "Orders sent through WhatsApp",
+      "Ideal for testing your first storefront",
     ],
   },
   {
-    name: "Catalogo de Marca",
+    name: "Brand Catalog",
     badge: "Pro",
     price: "S/ 30",
-    cadence: "al mes",
-    description: "Para negocios que ya venden y necesitan verse mas profesionales, subir mas productos y ordenar mejor los pedidos.",
-    cta: "Crear catalogo Pro",
+    cadence: "per month",
+    description: "For businesses that already sell and need a more professional look, more products and better order organization.",
+    cta: "Create Pro catalog",
     href: "/login?tab=register",
     visual: "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1000&q=85",
     featured: true,
     items: [
-      "Productos e imagenes ilimitados",
-      "Personalizacion visual completa",
-      "Pedidos guardados en tu panel",
-      "Metricas para entender visitas",
-      "Preparado para crecer con tu marca",
+      "Unlimited products and images",
+      "Complete visual customization",
+      "Orders saved in your dashboard",
+      "Metrics to understand visits",
+      "Ready to grow with your brand",
     ],
   },
 ];
 
 const comparisons = [
-  ["Productos", "15 productos", "Ilimitados"],
-  ["Imagen de marca", "Colores basicos", "Estilo completo"],
-  ["Pedidos", "Por WhatsApp", "WhatsApp + registro"],
-  ["Crecimiento", "Para empezar", "Para vender con mas orden"],
+  ["Products", "15 products", "Unlimited"],
+  ["Brand image", "Basic colors", "Complete style"],
+  ["Orders", "Via WhatsApp", "WhatsApp + records"],
+  ["Growth", "For getting started", "For selling with more order"],
 ];
 
 const fitCards = [
   {
-    title: "Estoy empezando",
-    text: "El plan gratuito te permite publicar un catalogo real, compartirlo en redes y medir si tus clientes interactuan.",
+    title: "I am getting started",
+    text: "The free plan lets you publish a real catalog, share it on social channels and see whether customers interact.",
     image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=900&q=80",
   },
   {
-    title: "Ya vendo cada semana",
-    text: "El plan Pro te conviene si necesitas mas productos, mejor presentacion y pedidos mas faciles de revisar.",
+    title: "I already sell weekly",
+    text: "The Pro plan is a better fit if you need more products, stronger presentation and orders that are easier to review.",
     image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80",
   },
 ];
@@ -91,7 +91,7 @@ function PlanCard({ plan }: { plan: (typeof plans)[number] }) {
     >
       {plan.featured && (
         <div className="absolute right-6 top-6 z-20 rounded-full bg-accent-teal px-4 py-2 text-xs font-black uppercase tracking-[0.12em] text-white">
-          Recomendado
+          Recommended
         </div>
       )}
 
@@ -152,7 +152,7 @@ export default function PricingPage() {
         <section className="relative overflow-hidden bg-slate-950 px-5 pb-24 pt-36 text-white sm:px-8 lg:pb-32 lg:pt-44">
           <div
             role="img"
-            aria-label="Catalogos digitales para negocios"
+            aria-label="Digital catalogs for businesses"
             className="absolute inset-0 bg-cover bg-center opacity-35"
             style={{ backgroundImage: "url(https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=85)" }}
           />
@@ -161,14 +161,14 @@ export default function PricingPage() {
           <div className="relative z-10 mx-auto max-w-[92rem]">
             <div className="grid gap-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Planes ToqueLink</p>
+                <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">ToqueLink plans</p>
                 <h1 className="mt-6 max-w-5xl text-6xl font-black leading-[0.86] tracking-[-0.075em] sm:text-8xl lg:text-9xl">
-                  Elige como quieres crecer tu catalogo.
+                  Choose how you want to grow your catalog.
                 </h1>
               </div>
               <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6 backdrop-blur-xl">
                 <p className="text-xl font-bold leading-relaxed text-white/75">
-                  Empieza con un link simple. Cuando tu vitrina necesite mas productos, estilo y orden, sube a Pro.
+                  Start with a simple link. When your storefront needs more products, style and organization, move up to Pro.
                 </p>
               </div>
             </div>
@@ -187,13 +187,13 @@ export default function PricingPage() {
           <div className="mx-auto max-w-[92rem]">
             <div className="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Comparacion clara</p>
+                <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Clear comparison</p>
                 <h2 className="mt-5 text-5xl font-black leading-[0.95] tracking-[-0.06em] text-primary-text sm:text-6xl">
-                  Lo que cambia al pasar a Pro.
+                  What changes when you move to Pro.
                 </h2>
               </div>
               <p className="max-w-2xl text-xl font-semibold leading-relaxed text-secondary-text lg:justify-self-end">
-                No se trata de pagar por tecnologia. Se trata de tener una vitrina mas completa, mas ordenada y mas lista para vender.
+                It is not about paying for technology. It is about having a more complete, organized storefront that is ready to sell.
               </p>
             </div>
 
@@ -212,9 +212,9 @@ export default function PricingPage() {
         <section className="px-5 py-20 sm:px-8 lg:py-28">
           <div className="mx-auto max-w-[92rem]">
             <div className="mb-12 text-center">
-              <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Que plan te conviene</p>
+              <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Which plan fits you</p>
               <h2 className="mx-auto mt-5 max-w-4xl text-5xl font-black leading-[0.95] tracking-[-0.06em] text-primary-text sm:text-6xl">
-                Segun el momento de tu negocio.
+                Based on where your business is now.
               </h2>
             </div>
 
@@ -241,9 +241,9 @@ export default function PricingPage() {
         <section className="bg-primary-text px-5 py-20 text-background sm:px-8 lg:py-28">
           <div className="mx-auto grid max-w-[92rem] gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Preguntas frecuentes</p>
+              <p className="text-sm font-black uppercase tracking-[0.16em] text-accent-teal">Frequently asked questions</p>
               <h2 className="mt-5 text-5xl font-black leading-[0.95] tracking-[-0.06em] sm:text-6xl">
-                Sin letra chica.
+                No fine print.
               </h2>
             </div>
             <div className="grid gap-4">
@@ -266,17 +266,17 @@ export default function PricingPage() {
           <div className="mx-auto max-w-5xl rounded-[2.5rem] border border-border-accent bg-surface/40 p-8 sm:p-12">
             <Sparkles className="mx-auto h-8 w-8 text-accent-teal" />
             <h2 className="mt-6 text-5xl font-black leading-[0.92] tracking-[-0.06em] text-primary-text sm:text-7xl">
-              Publica tu catalogo hoy.
+              Publish your catalog today.
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-xl font-semibold leading-relaxed text-secondary-text">
-              No necesitas una web compleja para empezar. Necesitas una vitrina clara que tus clientes entiendan rapido.
+              You do not need a complex website to start. You need a clear storefront your customers understand quickly.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
               <Link href="/login?tab=register" className="rounded-full bg-primary-text px-8 py-4 text-sm font-black text-background hover:opacity-90">
-                Crear mi catalogo
+                Create my catalog
               </Link>
               <Link href="/" className="rounded-full border border-border-accent bg-background px-8 py-4 text-sm font-black text-primary-text hover:bg-border-accent/60">
-                Volver a la landing
+                Back to landing
               </Link>
             </div>
           </div>

@@ -21,10 +21,10 @@ try {
         }
       }
     });
-    console.log("ℹ️ Archivo .env.local cargado nativamente con éxito.");
+    console.log("ℹ️ .env.local file loaded natively successfully.");
   }
 } catch (e) {
-  console.error("⚠️ No se pudo cargar .env.local de forma nativa:", e);
+  console.error("⚠️ Could not load .env.local natively:", e);
 }
 
 import { createStore, updateStoreSubscription } from "./repos/stores";
@@ -32,14 +32,14 @@ import { createUser, hashPassword } from "./repos/users";
 import { createProduct } from "./repos/products";
 
 async function main() {
-  console.log("🚀 Iniciando seed de datos para ToqueLink...");
+  console.log("🚀 Starting data seed for ToqueLink...");
   
-  // 1. Sembrar Cuenta FREE (Normal)
+  // 1. Seed FREE (Normal) Account
   const freeSlug = "demo";
   const freeEmail = "judge@taplink.app";
   const freePassword = "password123";
 
-  // 2. Sembrar Cuenta PRO (Avanzada)
+  // 2. Seed PRO (Advanced) Account
   const proSlug = "muebles-sarcos";
   const proEmail = "pro@toquelink.app";
   const proPassword = "password123";
@@ -47,39 +47,39 @@ async function main() {
   try {
     const passwordHash = await hashPassword(freePassword);
     
-    // ================= SEED CUENTA FREE =================
+    // ================= SEED FREE ACCOUNT =================
     try {
       await createUser(freeEmail, freeSlug, passwordHash);
-      console.log(`✅ Usuario FREE creado: ${freeEmail} (Password: ${freePassword})`);
-      await createStore(freeSlug, freeEmail, "La Bodeguita de Juan");
-      console.log(`✅ Tienda FREE '${freeSlug}' creada.`);
+      console.log(`✅ FREE user created: ${freeEmail} (Password: ${freePassword})`);
+      await createStore(freeSlug, freeEmail, "Juan's Little Store");
+      console.log(`✅ FREE store '${freeSlug}' created.`);
 
-      // Productos del catálogo FREE (Café, chocolate, miel)
+      // FREE catalog products (Coffee, chocolate, honey)
       const freeProducts = [
         {
-          title: "Café Orgánico de Chanchamayo (250g)",
+          title: "Chanchamayo Organic Coffee (250g)",
           price: 28.5,
           currency: "PEN",
-          category: "Café",
-          description: "Café arábica premium cultivado bajo sombra en la selva central de Perú. Notas de chocolate y avellanas.",
+          category: "Coffee",
+          description: "Premium arabica coffee grown in the shade of Peru's central jungle. Notes of chocolate and hazelnut.",
           inStock: true,
           imageUrl: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&auto=format&fit=crop&q=60",
         },
         {
-          title: "Chocolate Bitter Cacao 70%",
+          title: "70% Cacao Bitter Chocolate",
           price: 12.0,
           currency: "PEN",
-          category: "Dulces",
-          description: "Barra de chocolate artesanal con cacao chuncho fino de aroma de Cusco.",
+          category: "Sweets",
+          description: "Artisanal chocolate bar made with fine aromatic chuncho cacao from Cusco.",
           inStock: true,
           imageUrl: "https://images.unsplash.com/photo-1548907040-4d42b52125e0?w=500&auto=format&fit=crop&q=60",
         },
         {
-          title: "Miel de Abeja Silvestre (500g)",
+          title: "Wild Honey (500g)",
           price: 22.0,
           currency: "PEN",
-          category: "Despensa",
-          description: "Miel de abeja 100% natural, recolectada de bosques secos de Piura.",
+          category: "Pantry",
+          description: "100% natural wild honey, harvested from the dry forests of Piura.",
           inStock: true,
           imageUrl: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500&auto=format&fit=crop&q=60",
         }
@@ -88,60 +88,60 @@ async function main() {
       for (const prod of freeProducts) {
         await createProduct(freeSlug, prod);
       }
-      console.log("📦 Productos FREE sembrados.");
+      console.log("📦 FREE products seeded.");
     } catch (e: any) {
       if (e.name === "ConditionalCheckFailedException") {
-        console.log("⚠️ El usuario o tienda FREE ya existen en la base de datos.");
+        console.log("⚠️ FREE user or store already exists in the database.");
       } else {
         throw e;
       }
     }
 
-    // ================= SEED CUENTA PRO =================
+    // ================= SEED PRO ACCOUNT =================
     try {
       await createUser(proEmail, proSlug, passwordHash);
-      console.log(`✅ Usuario PRO creado: ${proEmail} (Password: ${proPassword})`);
-      await createStore(proSlug, proEmail, "Muebles Sarcos");
+      console.log(`✅ PRO user created: ${proEmail} (Password: ${proPassword})`);
+      await createStore(proSlug, proEmail, "Sarcos Furniture");
       
-      // Activar plan PRO de inmediato para la cuenta semilla PRO
+      // Activate PRO plan immediately for the seed PRO account
       await updateStoreSubscription(proSlug, "active", "PRO", "sub_demo_seed_pro_123");
-      console.log(`✅ Tienda PRO '${proSlug}' creada y suscripción PRO activada.`);
+      console.log(`✅ PRO store '${proSlug}' created and PRO subscription activated.`);
 
-      // Productos del catálogo PRO (Muebles Premium)
+      // PRO catalog products (Premium Furniture)
       const proProducts = [
         {
-          title: "Sofá Modular Cúbico Furnix",
+          title: "Furnix Cubic Modular Sofa",
           price: 2450.0,
           currency: "PEN",
-          category: "Salas",
-          description: "Sofá modular tapizado en lino texturizado repelente a líquidos. Estructura interna de madera maciza de pino. Espuma de alta densidad de máximo confort y elegancia geométrica.",
+          category: "Living Room",
+          description: "Modular sofa upholstered in liquid-repellent textured linen. Internal solid pine wood structure. High-density foam for maximum comfort and geometric elegance.",
           inStock: true,
           imageUrl: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop&q=60",
         },
         {
-          title: "Mesa de Comedor Ovalada Nogal",
+          title: "Nogal Oval Dining Table",
           price: 1890.0,
           currency: "PEN",
-          category: "Comedor",
-          description: "Mesa de comedor tallada en nogal americano con vetas expuestas y sellador mate premium. Base cónica arquitectónica. Apta para 6 a 8 comensales.",
+          category: "Dining Room",
+          description: "Dining table carved in American walnut with exposed grains and premium matte sealer. Architectural conical base. Fits 6 to 8 diners.",
           inStock: true,
           imageUrl: "https://images.unsplash.com/photo-1577140917170-285929fb55b7?w=600&auto=format&fit=crop&q=60",
         },
         {
-          title: "Silla Auxiliar Terciopelo Esmeralda",
+          title: "Emerald Velvet Accent Chair",
           price: 420.0,
           currency: "PEN",
-          category: "Dormitorio",
-          description: "Silla de acento tapizada en terciopelo italiano color verde esmeralda con patas de acero electropintadas en negro mate y puntas doradas.",
+          category: "Bedroom",
+          description: "Accent chair upholstered in emerald green Italian velvet with powder-coated matte black steel legs and gold tips.",
           inStock: true,
           imageUrl: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&auto=format&fit=crop&q=60",
         },
         {
-          title: "Lámpara de Pie Minimalista Cobre",
+          title: "Minimalist Copper Floor Lamp",
           price: 310.0,
           currency: "PEN",
-          category: "Iluminación",
-          description: "Lámpara de pie de arco con pantalla orientable en cobre pulido y base pesada de mármol negro. Perfecta para lectura o iluminación cálida de salas.",
+          category: "Lighting",
+          description: "Arc floor lamp with adjustable shade in polished copper and heavy black marble base. Perfect for reading or warm living room lighting.",
           inStock: true,
           imageUrl: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&auto=format&fit=crop&q=60",
         }
@@ -150,18 +150,18 @@ async function main() {
       for (const prod of proProducts) {
         await createProduct(proSlug, prod);
       }
-      console.log("📦 Productos PRO sembrados.");
+      console.log("📦 PRO products seeded.");
     } catch (e: any) {
       if (e.name === "ConditionalCheckFailedException") {
-        console.log("⚠️ El usuario o tienda PRO ya existen en la base de datos.");
+        console.log("⚠️ PRO user or store already exists in the database.");
       } else {
         throw e;
       }
     }
 
-    console.log("🎉 Seed finalizado exitosamente.");
+    console.log("🎉 Seed completed successfully.");
   } catch (error) {
-    console.error("❌ Error general durante el seed:", error);
+    console.error("❌ General error during seed:", error);
   }
 }
 
